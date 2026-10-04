@@ -1,0 +1,252 @@
+/* Styles for Backyard Live's Concert Ticketing System */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Base font scales smoothly with the browser width:
+   16px minimum on narrow screens, 19px max on wide screens,
+   so every rem-based size in the page scales together. */
+html {
+  font-size: clamp(16px, 1vw + 14px, 19px);
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: #FFFFFF;
+  background-image: url("images/app-background.JPG");
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  background-color: #000000;
+}
+
+.page-shell {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.site-header {
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  border-bottom: none;
+}
+
+.logo-banner {
+  display: block;
+  max-width: none;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.image-marquee {
+  overflow: hidden;
+  width: 100%;
+  padding: 12px 0;
+  margin-bottom: 24px;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  animation: scroll-left 20s linear infinite;
+}
+
+.marquee-track img {
+  width: 400px;
+  height: 240px;
+  object-fit: cover;
+  border: 4px solid #FFFFFF;
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+h1,
+h2 {
+  color: #FFFFFF;
+}
+
+.intro-section {
+  margin-bottom: 24px;
+}
+
+form {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  padding: 24px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+fieldset {
+  margin: 0 0 24px;
+  padding: 20px;
+  border: 1px solid #D4D7DB;
+  border-radius: 8px;
+}
+
+legend {
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid #BFC4CA;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input,
+select {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 6px;
+  padding: 10px 12px;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 1rem;
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #AAAAAA;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-row input {
+  width: auto;
+}
+
+.checkbox-row label {
+  margin: 0;
+  font-weight: 400;
+}
+
+button {
+  padding: 11px 18px;
+  font: inherit;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: #2F3136;
+  border: 1px solid #FFFFFF;;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.site-footer {
+  margin-top: 32px;
+  color: #FFFFFF;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Headings */
+h2 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  font-weight: 400; /* Bebas is already bold */
+  margin-bottom: 8px;
+}
+
+/* Paragraphs */
+.site-header p,
+main p,
+.site-footer p {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.05rem;
+}
+
+/* Side spacing */
+.site-header p {
+  padding: 0 32px;
+}
+
+main {
+  padding: 0 32px;
+}
+
+.site-footer {
+  padding: 16px 32px;
+}
+
+/* Less side space on phones, and a smaller (but still legible)
+   marquee so it doesn't dominate a narrow screen */
+@media (max-width: 600px) {
+  .site-header p,
+  main,
+  .site-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .marquee-track img {
+    width: 220px;
+    height: 140px;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+}

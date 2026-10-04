@@ -1,0 +1,283 @@
+<!-- September 16 Session 2 Practice -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backyard Live's Concert Ticketing System</title>
+</head>
+
+<body>
+
+  <header>
+    <h1>Backyard Live's Concert Ticketing System</h1>
+    <p>Buy your tickets for events now!</p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Please answer the forms!</h2>
+
+      <p>
+        Complete the required fields below.
+        Keep your receipt available when company policy requires one.
+      </p>
+    </section>
+
+    <section>
+      <h2>Ticket Purchase Forms</h2>
+
+      <!-- =====================================================
+           CHOOSE EVENT
+           ===================================================== -->
+
+      <form method="get">
+
+        <fieldset>
+
+          <legend>Choose Event</legend>
+
+          <label for="eventName">Event Name</label>
+
+          <select
+            id="eventName"
+            name="eventName"
+            required
+          >
+            <option value="">Choose an event</option>
+            <option value="event1">[event1]</option>
+            <option value="event2">[event2]</option>
+            <option value="event3">[event3]</option>
+            <option value="event4">[event4]</option>
+          </select>
+
+          <br><br>
+
+          <label for="eventDate">Event Date</label>
+
+          <input
+            id="eventDate"
+            name="eventDate"
+            type="date"
+            required
+          >
+
+          <br><br>
+
+          <button type="submit">
+            Submit Event
+          </button>
+
+        </fieldset>
+
+      </form>
+
+
+      <br><br>
+
+
+      <!-- =====================================================
+           USER INFO
+           ===================================================== -->
+
+      <form method="get">
+
+        <fieldset>
+
+          <legend>User Info</legend>
+
+          <label for="name">Name</label>
+
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+          >
+
+          <br><br>
+
+          <label for="email">Email</label>
+
+          <input
+            id="email"
+            name="email"
+            type="text"
+            required
+          >
+
+          <br><br>
+
+          <label for="phoneNumber">Phone Number</label>
+
+          <input
+            id="phoneNumber"
+            name="phoneNumber"
+            type="number"
+            required
+          >
+
+          <br><br>
+
+          <button type="submit">
+            Submit User Info
+          </button>
+
+        </fieldset>
+
+      </form>
+
+
+      <br><br>
+
+
+      <!-- =====================================================
+           CHOOSING TICKET TYPE
+           ===================================================== -->
+
+      <form method="get">
+
+        <fieldset>
+
+          <legend>Choosing Ticket Type</legend>
+
+          <label for="ticketQuantity"># of Tickets</label>
+
+          <input
+            id="ticketQuantity"
+            name="ticketQuantity"
+            type="number"
+            min="1"
+            required
+          >
+
+          <br><br>
+
+          <label for="ticketType">Type of Ticket</label>
+
+          <select
+            id="ticketType"
+            name="ticketType"
+            required
+          >
+            <option value="">Choose a ticket type</option>
+            <option value="general">General Admission</option>
+            <option value="vip">VIP</option>
+            <option value="premium">Premium</option>
+          </select>
+
+          <br><br>
+
+          <button type="submit">
+            Submit Ticket Selection
+          </button>
+
+        </fieldset>
+
+      </form>
+
+
+      <br><br>
+
+
+      <!-- =====================================================
+           PAYMENT PROCESSING
+           ===================================================== -->
+
+      <form method="get">
+
+        <fieldset>
+
+          <legend>Payment Processing</legend>
+
+          <label for="paymentMethod">Method of Payment</label>
+
+          <select
+            id="paymentMethod"
+            name="paymentMethod"
+            required
+          >
+            <option value="">Choose a payment method</option>
+            <option value="credit">Credit Card</option>
+            <option value="debit">Debit Card</option>
+          </select>
+
+          <br><br>
+
+          <label for="cardName">Card Name</label>
+
+          <input
+            id="cardName"
+            name="cardName"
+            type="text"
+            required
+          >
+
+          <br><br>
+
+          <label for="cardNumber">Card Number</label>
+
+          <input
+            id="cardNumber"
+            name="cardNumber"
+            type="number"
+            required
+          >
+
+          <br><br>
+
+          <label for="expiryDate">Expiry Date</label>
+
+          <input
+            id="expiryDate"
+            name="expiryDate"
+            type="date"
+            required
+          >
+
+          <br><br>
+
+          <label for="cvv">CVV</label>
+
+          <input
+            id="cvv"
+            name="cvv"
+            type="number"
+            required
+          >
+
+          <br><br>
+
+          <label for="billingAddress">Billing Address</label>
+
+          <input
+            id="billingAddress"
+            name="billingAddress"
+            type="text"
+            required
+          >
+
+          <br><br>
+
+          <button type="submit">
+            Submit Payment
+          </button>
+
+        </fieldset>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Backyard Live. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>
