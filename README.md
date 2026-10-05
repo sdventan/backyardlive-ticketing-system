@@ -1,12 +1,12 @@
 # Concert Ticketing System
 
-## Business Scenario
+## I. Business Scenario
 
 Currently, the concert venue "The Backyard Live" only accepts walk-in tickets for customers. Now that the venue is gaining more traction, people are requesting to reserve slots online ahead of time. Right now, the only way to guarantee entry to the show is to physically show up and buy a ticket at the door, on a first-come, first-served basis, with no way to know if the show is sold out or not.
 
 This project designs and builds a web-based ticketing system that lets customers browse upcoming events, check real-time ticket availability, purchase tickets online with secure payment processing, and receive a digital ticket by email.
 
-## Project Purpose
+## II. Project Purpose
 
 The goal of this system is to replace the venue's manual walk-in ticketing process with an online platform that:
 
@@ -15,31 +15,50 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 - Automatically records transactions and updates ticket inventory
 - Generates and delivers a digital ticket to the customer after a successful purchase
 
-## Project Documents
+## III. Project Documents
 
 ### 01 - Project Foundation
-- [Business Problem](docs/01-project-foundation/business-problem.docx)
-- [Team Charter](docs/01-project-foundation/team-charter.docx)
+
+| Document | Description |
+|---|---|
+| [Business Problem](docs/01-project-foundation/business-problem.docx) | Explains why the venue needs online ticketing, what the walk-in-only process costs the business, and what is in and out of scope. |
+| [Team Charter](docs/01-project-foundation/team-charter.docx) | Defines each member's role, team norms, Git workflow, and accountability expectations. |
 
 ### 02 - Project Requirements
-- [Stakeholders](docs/02-project-requirements/stakeholders.docx)
-- [Main Transaction](docs/02-project-requirements/main-transaction.docx)
-- [Requirements](docs/02-project-requirements/requirements.docx)
-- [User Stories and Acceptance Criteria](docs/02-project-requirements/user-stories-acceptance.docx)
-- [Business Rules](docs/02-project-requirements/business-rules.docx)
+
+| Document | Description |
+|---|---|
+| [Stakeholders](docs/02-project-requirements/stakeholders.docx) | Identifies everyone affected by the system and what each group needs from it. |
+| [Main Transaction](docs/02-project-requirements/main-transaction.docx) | Describes the core ticket purchase from start to finish. |
+| [Requirements](docs/02-project-requirements/requirements.docx) | Lists what the system must do, covering functional and non-functional needs. |
+| [User Stories and Acceptance Criteria](docs/02-project-requirements/user-stories-acceptance.docx) | Customer-focused stories with the conditions that show each one is done. |
+| [Business Rules](docs/02-project-requirements/business-rules.docx) | The rules the system must enforce, such as ticket limits per order, ticket holds, and payment checks. |
 
 ### 03 - System Design
-- [Workflow Diagram](docs/03-system-design/workflow-v1.docx)
-- [State Model](docs/03-system-design/state-model-v1.docx)
-- [Data Dictionary](docs/03-system-design/data-dictionary.docx)
-- [Architecture](docs/03-system-design/architecture-v1.docx)
 
-## Team Members
+| Document | Description |
+|---|---|
+| [Workflow Diagram](docs/03-system-design/workflow-v1.docx) | Step-by-step flow of the purchase across the four forms, with decision points and failure paths. |
+| [State Model](docs/03-system-design/state-model-v1.docx) | The states an order moves through and what triggers each change. |
+| [Data Dictionary](docs/03-system-design/data-dictionary.docx) | Every data field with its meaning, type, source, rules, and an example. |
+| [Architecture](docs/03-system-design/architecture-v1.docx) | How the system splits into presentation, application, and data tiers. |
 
-| Name               | Role                        |
+## IV. Development Progress
+
+| File | Stage | Progress Made |
+|---|---|---|
+| [sep14_session1_practice.html](sep14_session1_practice.html) | Semantic HTML basics | Built the page skeleton with `header`, `main`, `section`, and `footer`. Added the page title and a written description of the ticket purchase process. No forms or styling yet. |
+| [sep16_session2_practice.html](sep16_session2_practice.html) | Forms and native constraints | Added the four ticket purchase forms: Choose Event, User Info, Choosing Ticket Type, and Payment Processing. Each form uses a `fieldset`, `legend`, labels tied to inputs, dropdowns, `required` fields, and its own submit button. Still unstyled. |
+| [sep21_session1_practice.html](sep21_session1_practice.html) | Styling and data dictionary alignment | Linked the external `styles.css` and Google Fonts. Added the logo header, the looping event image banner, and a visually hidden `h1` for screen readers. Renamed form fields to match the data dictionary and corrected input types (`tel` for phone, `month` for card expiry, numeric text inputs with length limits for card number and CVV). |
+| [sep27_milestone2.html](sep27_milestone2.html) | Milestone 2 submission | Final static client-side interface: complete HTML structure plus external CSS, with responsive behavior and the fluid font sizing. JavaScript is not part of this milestone. |
+| [styles.css](styles.css) | Shared stylesheet | Dark textured background, transparent forms, custom fonts (Bebas Neue and Courier), looping marquee animation with reduced-motion support, fluid base font size, and a mobile layout for narrow screens. |
+
+## V. Team Members
+
+| Name | Role |
 |--------------------|-----------------------------|
-| Caitlin Sebastian  | Requirements / Product Lead |
-| Lorenzo De Villa   | UI / Accessibility Lead     |
-| Miguel Santiago    | JavaScript / Logic Lead     |
-| Stephen Ventanilla | Git / Integration Lead      |
-| Subhan Chaipiwala  | Documentation Lead          |
+| Caitlin Sebastian | Requirements & Product Lead |
+| Lorenzo De Villa | UI & Accessibility Lead |
+| Miguel Santiago | JavaScript & Logic Lead |
+| Stephen Ventanilla | Git & Integration Lead |
+| Subhan Chaipiwala | Documentation Lead |
