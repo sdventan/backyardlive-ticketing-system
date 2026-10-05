@@ -15,6 +15,25 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 - Automatically records transactions and updates ticket inventory
 - Generates and delivers a digital ticket to the customer after a successful purchase
 
+## Project Documents
+
+### 01 - Project Foundation
+- [Business Problem](docs/01-project-foundation/business-problem.docx)
+- [Team Charter](docs/01-project-foundation/team-charter.docx)
+
+### 02 - Project Requirements
+- [Stakeholders](docs/02-project-requirements/stakeholders.docx)
+- [Main Transaction](docs/02-project-requirements/main-transaction.docx)
+- [Requirements](docs/02-project-requirements/requirements.docx)
+- [User Stories and Acceptance Criteria](docs/02-project-requirements/user-stories-acceptance.docx)
+- [Business Rules](docs/02-project-requirements/business-rules.docx)
+
+### 03 - System Design
+- [Workflow Diagram](docs/03-system-design/workflow-v1.docx)
+- [State Model](docs/03-system-design/state-model-v1.docx)
+- [Data Dictionary](docs/03-system-design/data-dictionary.docx)
+- [Architecture](docs/03-system-design/architecture-v1.docx)
+
 ## Team Members
 
 | Name               | Role                        |
