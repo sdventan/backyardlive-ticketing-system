@@ -104,14 +104,16 @@ form {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #FFFFFF;
-  padding: 24px;
+  padding: 28px 36px;
   border-radius: 10px;
-  margin-bottom: 24px;
+  max-width: 640px;
+  margin: 0 auto 32px auto;
+
 }
 
 fieldset {
   margin: 0 0 24px;
-  padding: 20px;
+  padding: 24px 28px;
   border: 1px solid #D4D7DB;
   border-radius: 8px;
 }
@@ -127,6 +129,7 @@ legend {
 
 label {
   display: block;
+  margin-top: 12px;
   margin-bottom: 6px;
   font-weight: 700;
 }
@@ -150,7 +153,7 @@ select {
   color: #FFFFFF;
   border: 1px solid #FFFFFF;
   border-radius: 6px;
-  padding: 10px 12px;
+  padding: 10px 14px;
   width: 100%;
   box-sizing: border-box;
   font-size: 1rem;
@@ -183,15 +186,29 @@ select:focus {
   font-weight: 400;
 }
 
-button {
-  padding: 11px 18px;
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
   font: inherit;
   font-weight: 700;
+  font-size: 1.05rem;
   color: #FFFFFF;
   background: #2F3136;
-  border: 1px solid #FFFFFF;;
+  border: 1px solid #FFFFFF;
   border-radius: 6px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #40444b;
+}
+
+#billingSameAsMailing {
+  width: auto;
+  display: inline-block;
+  margin-right: 8px;
 }
 
 .site-footer {
