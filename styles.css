@@ -250,3 +250,9 @@ main {
     font-size: 1.8rem;
   }
 }
+/* Billing same as mailing checkbox */
+#billingSameAsMailing {
+  width: auto;
+  display: inline-block;
+  margin-right: 8px;
+}
