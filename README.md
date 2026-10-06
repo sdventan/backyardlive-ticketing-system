@@ -17,14 +17,14 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 
 ## III. Project Documents
 
-### 01 - Project Foundation
+### Project Foundation
 
 | Document | Description |
 |---|---|
 | [Business Problem](docs/01-project-foundation/business-problem.docx) | Explains why the venue needs online ticketing, what the walk-in-only process costs the business, and what is in and out of scope. |
 | [Team Charter](docs/01-project-foundation/team-charter.docx) | Defines each member's role, team norms, Git workflow, and accountability expectations. |
 
-### 02 - Project Requirements
+### Project Requirements
 
 | Document | Description |
 |---|---|
@@ -34,7 +34,7 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 | [User Stories and Acceptance Criteria](docs/02-project-requirements/user-stories-acceptance.docx) | Customer-focused stories with the conditions that show each one is done. |
 | [Business Rules](docs/02-project-requirements/business-rules.docx) | The rules the system must enforce, such as ticket limits per order, ticket holds, and payment checks. |
 
-### 03 - System Design
+### System Design
 
 | Document | Description |
 |---|---|
