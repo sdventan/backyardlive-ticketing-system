@@ -70,4 +70,31 @@ function handleTicketSubmit(event) {
 
 // ---- Wire everything up ----
 ticketForm.addEventListener("submit", handleTicketSubmit);
-updateInventoryDisplay(); // show starting values on page load
+//updateInventoryDisplay(); // show starting values on page load
+
+// Billing address same as mailing address
+const billingSameAsMailing = document.querySelector("#billingSameAsMailing");
+
+const mailingAddress = document.querySelector("#userMailingAddress");
+const mailingCity = document.querySelector("#userMailingAddCity");
+const mailingState = document.querySelector("#userMailingAddState");
+const mailingZip = document.querySelector("#userMailingAddZip");
+
+const billingAddress = document.querySelector("#billingAddress");
+const billingCity = document.querySelector("#billingAddCity");
+const billingState = document.querySelector("#billingAddState");
+const billingZip = document.querySelector("#billingAddZip");
+
+billingSameAsMailing.addEventListener("change", function () {
+  if (billingSameAsMailing.checked) {
+    billingAddress.value = mailingAddress.value;
+    billingCity.value = mailingCity.value;
+    billingState.value = mailingState.value;
+    billingZip.value = mailingZip.value;
+  } else {
+    billingAddress.value = "";
+    billingCity.value = "";
+    billingState.value = "";
+    billingZip.value = "";
+  }
+});
