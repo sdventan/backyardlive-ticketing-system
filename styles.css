@@ -274,3 +274,9 @@ main > section:first-of-type p {
   font-size: calc(1.05rem + 2px);
   font-weight: 700;
 }
+/* Billing same as mailing checkbox */
+#billingSameAsMailing {
+  width: auto;
+  display: inline-block;
+  margin-right: 8px;
+}
