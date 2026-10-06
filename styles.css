@@ -31,7 +31,7 @@ body {
 
 .site-header {
   background: transparent;
-  text-align: left;
+  text-align: center;
   padding: 0;
   border-bottom: none;
 }
@@ -211,7 +211,11 @@ h2 {
 }
 
 /* Paragraphs */
-.site-header p,
+.site-header p {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 2px;
+}
+
 main p,
 .site-footer p {
   font-family: "Courier New", Courier, monospace;
@@ -221,6 +225,8 @@ main p,
 /* Side spacing */
 .site-header p {
   padding: 0 32px;
+  font-size: 3.5rem;
+  font-weight: 700;
 }
 
 main {
@@ -249,6 +255,24 @@ main {
   h2 {
     font-size: 1.8rem;
   }
+
+  main > section:first-of-type h2 {
+    font-size: calc(1.8rem + 2px);
+  }
+}
+
+/* Intro section in main: centered, bigger, bold */
+main > section:first-of-type {
+  text-align: center;
+}
+
+main > section:first-of-type h2 {
+  font-size: calc(2.2rem + 2px);
+}
+
+main > section:first-of-type p {
+  font-size: calc(1.05rem + 2px);
+  font-weight: 700;
 }
 /* Billing same as mailing checkbox */
 #billingSameAsMailing {
