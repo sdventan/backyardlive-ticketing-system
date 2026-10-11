@@ -11,8 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"> 
   
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="../css/styles.css">
 
   <title>Backyard Live's Concert Ticketing System</title>
 </head>
@@ -20,19 +19,19 @@
 <body>
   
 <header class="site-header">
-  <img src="images/backyard_live_logo.png" alt="Backyard Live logo" class="logo-banner">
+  <img src="../images/backyard_live_logo.png" alt="Backyard Live logo" class="logo-banner">
   <h1 class="visually-hidden">Backyard Live's Concert Ticketing System</h1>
 
   <section class="image-marquee" aria-hidden="true">
     <section class="marquee-track">
-      <img src="images/event-images/event1.png" alt="">
-      <img src="images/event-images/event2.png" alt="">
-      <img src="images/event-images/event3.png" alt="">
-      <img src="images/event-images/event4.png" alt="">
-      <img src="images/event-images/event1.png" alt="">
-      <img src="images/event-images/event2.png" alt="">
-      <img src="images/event-images/event3.png" alt="">
-      <img src="images/event-images/event4.png" alt="">
+      <img src="../images/event-images/event1.png" alt="">
+      <img src="../images/event-images/event2.png" alt="">
+      <img src="../images/event-images/event3.png" alt="">
+      <img src="../images/event-images/event4.png" alt="">
+      <img src="../images/event-images/event1.png" alt="">
+      <img src="../images/event-images/event2.png" alt="">
+      <img src="../images/event-images/event3.png" alt="">
+      <img src="../images/event-images/event4.png" alt="">
     </section>
   </section>
 
@@ -63,29 +62,29 @@
 
           <legend>Choose Event</legend>
 
-          <label for="artistName">Artist</label>
+          <label for="eventName">Event Name</label>
 
           <select
-          id="artistName"
-          name="artistName"
-          required
+            id="eventName"
+            name="eventName"
+            required
           >
-          <option value="">Choose an artist</option>
-          <option value="artist1">[artist1]</option>
-          <option value="artist2">[artist2]</option>
-          <option value="artist3">[artist3]</option>
-          <option value="artist4">[artist4]</option>
+            <option value="">Choose an event</option>
+            <option value="event1">[event1]</option>
+            <option value="event2">[event2]</option>
+            <option value="event3">[event3]</option>
+            <option value="event4">[event4]</option>
           </select>
 
           <br><br>
 
-          <label for="availableDate">Available Date</label>
+          <label for="eventDate">Event Date</label>
 
           <input
-          id="availableDate"
-          name="availableDate"
-          type="date"
-          required
+            id="eventDate"
+            name="eventDate"
+            type="date"
+            required
           >
 
           <br><br>
@@ -153,7 +152,7 @@
            CHOOSING TICKET TYPE
            ===================================================== -->
 
-      <form id="ticketForm" method="get">
+      <form method="get">
 
         <fieldset>
 
@@ -180,14 +179,12 @@
           >
             <option value="">Choose a ticket type</option>
             <option value="general">General Admission</option>
-            <option value="premium">Premium</option>
             <option value="vip">VIP</option>
+            <option value="premium">Premium</option>
           </select>
 
           <br><br>
 
-          <p id="ticketMessage"></p>
-          
           <button type="submit">
             Submit Ticket Selection
           </button>
@@ -267,100 +264,17 @@
           >
 
           <br><br>
-          <label for="userMailingAddress">Mailing Address</label>
+
+          <label for="billingAddress">Billing Address</label>
 
           <input
-          id="userMailingAddress"
-          name="userMailingAddress"
-          type="text"
+            id="billingAddress"
+            name="billingAddress"
+            type="text"
+            required
           >
 
           <br><br>
-
-          <label for="userMailingAddCity">City</label>
-
-          <input
-          id="userMailingAddCity"
-          name="userMailingAddCity"
-          type="text"
-          >
-
-          <br><br>
-
-          <label for="userMailingAddState">State</label>
-
-          <input
-  id="userMailingAddState"
-  name="userMailingAddState"
-  type="text"
-          >
-
-          <br><br>
-
-          <label for="userMailingAddZip">Zip Code</label>
-
-          <input
-          id="userMailingAddZip"
-          name="userMailingAddZip"
-          type="text"
-          >
-
-          <br><br>
-          
-          <label>
-          <input
-          id="billingSameAsMailing"
-          name="billingSameAsMailing"
-          type="checkbox"
-          >
-          Billing address same as mailing address
-          </label>
-
-          <br><br>
-          
-         <label for="billingAddress">Billing Address</label>
-
-         <input
-         id="billingAddress"
-         name="billingAddress"
-         type="text"
-         required
-         >
-
-        <br><br>
-
-        <label for="billingAddCity">City</label>
-
-        <input
-        id="billingAddCity"
-        name="billingAddCity"
-        type="text"
-        required
-        >
-
-        <br><br>
-
-        <label for="billingAddState">State</label>
-
-        <input
-        id="billingAddState"
-        name="billingAddState"
-        type="text"
-        required
-        >
-
-        <br><br>
-
-       <label for="billingAddZip">Zip Code</label>
-
-       <input
-       id="billingAddZip"
-       name="billingAddZip"
-       type="text"
-       required
-       >
-
-       <br><br> 
 
           <button type="submit">
             Submit Payment

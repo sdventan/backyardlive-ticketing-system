@@ -16,7 +16,7 @@ body {
   font-family: Arial, sans-serif;
   line-height: 1.5;
   color: #FFFFFF;
-  background-image: url("images/app-background.JPG");
+  background-image: url("../images/app-background.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: scroll;

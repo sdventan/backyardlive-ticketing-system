@@ -38,22 +38,47 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 
 | Document | Description |
 |---|---|
-| [Workflow Diagram](docs/03-system-design/workflow-v1.docx) | Step-by-step flow of the purchase across the four forms, with decision points and failure paths. |
+| [Workflow Diagram v1](docs/03-system-design/workflow-v1.docx) | Step-by-step flow of the purchase across the four forms, with decision points and failure paths. |
+| [Workflow Diagram v2](docs/03-system-design/workflow-v2.docx) | Revised version of the transaction workflow diagram. |
 | [State Model](docs/03-system-design/state-model-v1.docx) | The states an order moves through and what triggers each change. |
 | [Data Dictionary](docs/03-system-design/data-dictionary.docx) | Every data field with its meaning, type, source, rules, and an example. |
-| [Architecture](docs/03-system-design/architecture-v1.docx) | How the system splits into presentation, application, and data tiers. |
+| [Architecture v1](docs/03-system-design/architecture-v1.docx) | How the system splits into presentation, application, and data tiers, with brief responsibility notes and the main failure path. |
+| [Architecture v2](docs/03-system-design/architecture-v2.docx) | Revised three-tier architecture diagram. Responsibility notes and exception paths now live in their own documents. |
+| [Responsibility Notes](docs/03-system-design/responsibility-notes.docx) | What each tier (presentation, application, data) owns and does, and what it must not do. |
+| [Exception Paths](docs/03-system-design/exception-paths.docx) | The 11 known failure points (E1–E11), which ones end the transaction, and how the system recovers from each. |
 
-## IV. Development Progress
+## IV. Repository Structure
+
+```
+├── README.md
+├── css/
+│   └── styles.css          # Shared stylesheet for all pages
+├── js/
+│   └── app.js              # Client-side form logic
+├── pages/                  # HTML pages, one per class session / milestone
+├── images/
+│   ├── event-images/       # Event banner images
+│   ├── app-background.jpg
+│   └── backyard_live_logo.png
+└── docs/
+    ├── 01-project-foundation/
+    ├── 02-project-requirements/
+    └── 03-system-design/
+```
+
+## V. Development Progress
 
 | File | Stage | Progress Made |
 |---|---|---|
-| [sep14_session1_practice.html](sep14_session1_practice.html) | Semantic HTML basics | Built the page skeleton with `header`, `main`, `section`, and `footer`. Added the page title and a written description of the ticket purchase process. No forms or styling yet. |
-| [sep16_session2_practice.html](sep16_session2_practice.html) | Forms and native constraints | Added the four ticket purchase forms: Choose Event, User Info, Choosing Ticket Type, and Payment Processing. Each form uses a `fieldset`, `legend`, labels tied to inputs, dropdowns, `required` fields, and its own submit button. Still unstyled. |
-| [sep21_session1_practice.html](sep21_session1_practice.html) | Styling and data dictionary alignment | Linked the external `styles.css` and Google Fonts. Added the logo header, the looping event image banner, and a visually hidden `h1` for screen readers. Renamed form fields to match the data dictionary and corrected input types (`tel` for phone, `month` for card expiry, numeric text inputs with length limits for card number and CVV). |
-| [sep27_milestone2.html](sep27_milestone2.html) | Milestone 2 submission | Final static client-side interface: complete HTML structure plus external CSS, with responsive behavior and the fluid font sizing. JavaScript is not part of this milestone. |
-| [styles.css](styles.css) | Shared stylesheet | Dark textured background, transparent forms, custom fonts (Bebas Neue and Courier), looping marquee animation with reduced-motion support, fluid base font size, and a mobile layout for narrow screens. |
+| [sep14_session1_practice.html](pages/sep14_session1_practice.html) | Semantic HTML basics | Built the page skeleton with `header`, `main`, `section`, and `footer`. Added the page title and a written description of the ticket purchase process. No forms or styling yet. |
+| [sep16_session2_practice.html](pages/sep16_session2_practice.html) | Forms and native constraints | Added the four ticket purchase forms: Choose Event, User Info, Choosing Ticket Type, and Payment Processing. Each form uses a `fieldset`, `legend`, labels tied to inputs, dropdowns, `required` fields, and its own submit button. Still unstyled. |
+| [sep21_session1_practice.html](pages/sep21_session1_practice.html) | Styling and data dictionary alignment | Linked the external `styles.css` and Google Fonts. Added the logo header, the looping event image banner, and a visually hidden `h1` for screen readers. Renamed form fields to match the data dictionary and corrected input types (`tel` for phone, `month` for card expiry, numeric text inputs with length limits for card number and CVV). |
+| [sep27_milestone2.html](pages/sep27_milestone2.html) | Milestone 2 submission | Final static client-side interface: complete HTML structure plus external CSS, with responsive behavior and the fluid font sizing. JavaScript is not part of this milestone. |
+| [oct5_session1_practice.html](pages/oct5_session1_practice.html) | JavaScript validation | Linked `app.js`. Added mailing address fields, split billing address into street, city, state, and ZIP, added a "billing same as mailing" checkbox, and an on-page message under the ticket form. |
+| [app.js](js/app.js) | Client-side logic | Checks ticket availability on submit (ticket type chosen, whole-number quantity, per-order max of 10, sold-out and remaining-inventory checks) and copies the mailing address into the billing fields when the checkbox is ticked. Inventory values are placeholders for now. |
+| [styles.css](css/styles.css) | Shared stylesheet | Dark textured background, transparent forms, custom fonts (Bebas Neue and Courier), looping marquee animation with reduced-motion support, fluid base font size, and a mobile layout for narrow screens. |
 
-## V. Team Members
+## VI. Team Members
 
 | Name | Role |
 |--------------------|-----------------------------|
