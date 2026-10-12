@@ -66,16 +66,6 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
     ├── 02-project-requirements/
     └── 03-system-design/
 ```
-
-### Workflow
-
-1. Make all new HTML changes in `primary.html`.
-2. When a session or milestone is finished, copy `primary.html` into `pages/` with a dated name (for example `oct12_session1_practice.html`).
-3. In the copy, change `css/`, `js/`, and `images/` paths to `../css/`, `../js/`, and `../images/`, since the file now lives one folder down.
-4. Add the new page to the Development Progress table below.
-
-Every page links to the shared `css/styles.css` and `js/app.js`.
-
 ## V. Development Progress
 
 | File | Stage | Progress Made |
