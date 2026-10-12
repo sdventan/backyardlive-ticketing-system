@@ -13,7 +13,7 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: "Courier Prime", "Courier New", Courier, monospace;
   line-height: 1.5;
   color: #FFFFFF;
   background-image: url("../5_images/app-background.jpg");
@@ -100,27 +100,32 @@ h2 {
   margin-bottom: 24px;
 }
 
+/* One card per form: the form has the border,
+   the fieldset inside it has none */
 form {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #FFFFFF;
   padding: 28px 36px;
   border-radius: 10px;
   max-width: 640px;
   margin: 0 auto 32px auto;
-
 }
 
 fieldset {
-  margin: 0 0 24px;
-  padding: 24px 28px;
-  border: 1px solid #D4D7DB;
-  border-radius: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
 }
 
 legend {
-  padding: 0 8px;
-  font-weight: 700;
+  padding: 0;
+  margin-bottom: 4px;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  font-weight: 400; /* Bebas is already bold */
+  color: #FFFFFF;
 }
 
 .form-group {
@@ -151,11 +156,12 @@ input,
 select {
   background-color: transparent;
   color: #FFFFFF;
-  border: 1px solid #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 6px;
   padding: 10px 14px;
   width: 100%;
   box-sizing: border-box;
+  font-family: inherit;
   font-size: 1rem;
   color-scheme: dark;
 }
@@ -165,10 +171,12 @@ select option {
   color: #FFFFFF;
 }
 
+/* Bright white ring on the field being typed in */
 input:focus,
 select:focus {
   outline: none;
-  border-color: #AAAAAA;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
 .checkbox-row {
@@ -193,16 +201,22 @@ button[type="submit"] {
   font: inherit;
   font-weight: 700;
   font-size: 1.05rem;
-  color: #FFFFFF;
-  background: #2F3136;
+  color: #000000;
+  background: #FFFFFF;
   border: 1px solid #FFFFFF;
   border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
+/* Matches the white-on-black logo banner */
 button[type="submit"]:hover {
-  background-color: #40444b;
+  background-color: #D4D4D4;
+}
+
+button[type="submit"]:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 3px;
 }
 
 #billingSameAsMailing {
@@ -235,7 +249,6 @@ h2 {
 
 main p,
 .site-footer p {
-  font-family: "Courier New", Courier, monospace;
   font-size: 1.05rem;
 }
 
@@ -262,6 +275,10 @@ main {
   .site-footer {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  form {
+    padding: 20px;
   }
 
   .marquee-track img {
