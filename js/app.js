@@ -69,7 +69,10 @@ function handleTicketSubmit(event) {
 
 
 // ---- Wire everything up ----
-ticketForm.addEventListener("submit", handleTicketSubmit);
+// Older pages don't have every form, so only wire up what exists
+if (ticketForm) {
+  ticketForm.addEventListener("submit", handleTicketSubmit);
+}
 //updateInventoryDisplay(); // show starting values on page load
 
 // Billing address same as mailing address
@@ -85,16 +88,18 @@ const billingCity = document.querySelector("#billingAddCity");
 const billingState = document.querySelector("#billingAddState");
 const billingZip = document.querySelector("#billingAddZip");
 
-billingSameAsMailing.addEventListener("change", function () {
-  if (billingSameAsMailing.checked) {
-    billingAddress.value = mailingAddress.value;
-    billingCity.value = mailingCity.value;
-    billingState.value = mailingState.value;
-    billingZip.value = mailingZip.value;
-  } else {
-    billingAddress.value = "";
-    billingCity.value = "";
-    billingState.value = "";
-    billingZip.value = "";
-  }
-});
+if (billingSameAsMailing) {
+  billingSameAsMailing.addEventListener("change", function () {
+    if (billingSameAsMailing.checked) {
+      billingAddress.value = mailingAddress.value;
+      billingCity.value = mailingCity.value;
+      billingState.value = mailingState.value;
+      billingZip.value = mailingZip.value;
+    } else {
+      billingAddress.value = "";
+      billingCity.value = "";
+      billingState.value = "";
+      billingZip.value = "";
+    }
+  });
+}

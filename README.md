@@ -51,11 +51,12 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 
 ```
 ├── README.md
+├── primary.html            # Working copy: all new changes go here
 ├── css/
 │   └── styles.css          # Shared stylesheet for all pages
 ├── js/
 │   └── app.js              # Client-side form logic
-├── pages/                  # HTML pages, one per class session / milestone
+├── pages/                  # Dated snapshots of primary.html, one per class session / milestone
 ├── images/
 │   ├── event-images/       # Event banner images
 │   ├── app-background.jpg
@@ -66,10 +67,20 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
     └── 03-system-design/
 ```
 
+### Workflow
+
+1. Make all new HTML changes in `primary.html`.
+2. When a session or milestone is finished, copy `primary.html` into `pages/` with a dated name (for example `oct12_session1_practice.html`).
+3. In the copy, change `css/`, `js/`, and `images/` paths to `../css/`, `../js/`, and `../images/`, since the file now lives one folder down.
+4. Add the new page to the Development Progress table below.
+
+Every page links to the shared `css/styles.css` and `js/app.js`.
+
 ## V. Development Progress
 
 | File | Stage | Progress Made |
 |---|---|---|
+| [primary.html](primary.html) | Current working file | Latest version of the site (currently matches the Oct 5 page). All new changes start here. |
 | [sep14_session1_practice.html](pages/sep14_session1_practice.html) | Semantic HTML basics | Built the page skeleton with `header`, `main`, `section`, and `footer`. Added the page title and a written description of the ticket purchase process. No forms or styling yet. |
 | [sep16_session2_practice.html](pages/sep16_session2_practice.html) | Forms and native constraints | Added the four ticket purchase forms: Choose Event, User Info, Choosing Ticket Type, and Payment Processing. Each form uses a `fieldset`, `legend`, labels tied to inputs, dropdowns, `required` fields, and its own submit button. Still unstyled. |
 | [sep21_session1_practice.html](pages/sep21_session1_practice.html) | Styling and data dictionary alignment | Linked the external `styles.css` and Google Fonts. Added the logo header, the looping event image banner, and a visually hidden `h1` for screen readers. Renamed form fields to match the data dictionary and corrected input types (`tel` for phone, `month` for card expiry, numeric text inputs with length limits for card number and CVV). |
