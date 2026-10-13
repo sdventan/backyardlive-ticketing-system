@@ -38,12 +38,10 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 
 | Document | Description |
 |---|---|
-| [Workflow Diagram v1](docs/03-system-design/workflow-v1.docx) | Step-by-step flow of the purchase across the four forms, with decision points and failure paths. |
-| [Workflow Diagram v2](docs/03-system-design/workflow-v2.docx) | Revised version of the transaction workflow diagram. |
-| [State Model](docs/03-system-design/state-model-v1.docx) | The states an order moves through and what triggers each change. |
+| [Workflow Diagram](docs/03-system-design/workflow.docx) | Step-by-step flow of the purchase across the four forms, with decision points and failure paths. |
+| [State Model](docs/03-system-design/state-model.docx) | The states an order moves through and what triggers each change. |
 | [Data Dictionary](docs/03-system-design/data-dictionary.docx) | Every data field with its meaning, type, source, rules, and an example. |
-| [Architecture v1](docs/03-system-design/architecture-v1.docx) | How the system splits into presentation, application, and data tiers, with brief responsibility notes and the main failure path. |
-| [Architecture v2](docs/03-system-design/architecture-v2.docx) | Revised three-tier architecture diagram. Responsibility notes and exception paths now live in their own documents. |
+| [Architecture](docs/03-system-design/architecture.docx) | How the system splits into presentation, application, and data tiers. |
 | [Responsibility Notes](docs/03-system-design/responsibility-notes.docx) | What each tier (presentation, application, data) owns and does, and what it must not do. |
 | [Exception Paths](docs/03-system-design/exception-paths.docx) | The 11 known failure points (E1–E11), which ones end the transaction, and how the system recovers from each. |
 
@@ -79,7 +77,7 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 | [sep27_milestone1.2.html](src/1_html/sep27_milestone1.2.html) | Milestone 1.2 submission | Final static client-side interface: complete HTML structure plus external CSS, with responsive behavior and the fluid font sizing. JavaScript is not part of this milestone. |
 | [oct5_session1_practice.html](src/1_html/oct5_session1_practice.html) | JavaScript validation | Linked `app.js`. Added mailing address fields, split billing address into street, city, state, and ZIP, added a "billing same as mailing" checkbox, and an on-page message under the ticket form. |
 | [app.js](src/3_js/app.js) | Client-side logic | Checks ticket availability on submit (ticket type chosen, whole-number quantity, per-order max of 10, sold-out and remaining-inventory checks) and copies the mailing address into the billing fields when the checkbox is ticked. Inventory values are placeholders for now. |
-| [styles.css](src/2_css/styles.css) | Shared stylesheet | Dark textured background, transparent forms, custom fonts (Bebas Neue and Courier), looping marquee animation with reduced-motion support, fluid base font size, and a mobile layout for narrow screens. |
+| [styles.css](src/2_css/styles.css) | Shared stylesheet | Dark textured background with a black-and-white theme matching the logo banner. One card per form, white buttons, and a white focus ring on fields. Bebas Neue headings and Courier Prime text. Looping marquee animation with reduced-motion support, fluid base font size, and a mobile layout for narrow screens. |
 
 ## VI. Team Members
 
