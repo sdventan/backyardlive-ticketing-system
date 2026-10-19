@@ -9,29 +9,97 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="src/2_css/styles.css">
-  <script src="src/3_js/app.js" defer></script>
+  <link rel="stylesheet" href="src/02_css/styles.css">
+  <script src="src/03_js/app.js" defer></script>
 
   <title>Backyard Live's Concert Ticketing System</title>
 </head>
 
 <body>
 
+<header class="site-header page-banner">
+  <img src="src/04_images/backyard_live_artists_banner.png" alt="Backyard Live: Performing Artists" class="logo-banner">
+  <a class="banner-home-link" href="index.html" aria-label="Backyard Live home"></a>
+</header>
+
 <main>
 
-  <h2>Performing Artists</h2>
+  <h1 class="visually-hidden">Performing Artists</h1>
 
   <ul class="card-grid">
 
-    <li class="card">
-      <img src="src/4_images/artist-images/artist1.png" alt="[artist1]">
-      <section class="card-body">
-        <h3>[artist1]</h3>
-        <p>
-          <a href="events.html">[Event name 1]</a><br>
-          <time datetime="2026-11-07T19:00">Sat, Nov 7 · 7:00 PM</time>
-        </p>
-      </section>
+    <li class="card artist-card">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/artist-images/Zack_Tabudlo.png" alt="Zack Tabudlo">
+        <section class="card-body">
+          <h3>Zack Tabudlo</h3>
+          <p class="card-label">Performing at</p>
+          <ul class="artist-shows">
+            <li><span>Halloween</span> <time datetime="2026-10-30">Oct 30, 2026</time></li>
+            <li><span>New Year</span> <time datetime="2026-12-30">Dec 30, 2026</time></li>
+            <li><span>Valentine's Day</span> <time datetime="2027-02-14">Feb 14, 2027</time></li>
+          </ul>
+        </section>
+      </a>
+    </li>
+
+    <li class="card artist-card">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/artist-images/Janine_Tenoso.png" alt="Janine Teñoso">
+        <section class="card-body">
+          <h3>Janine Teñoso</h3>
+          <p class="card-label">Performing at</p>
+          <ul class="artist-shows">
+            <li><span>Halloween</span> <time datetime="2026-10-30">Oct 30, 2026</time></li>
+            <li><span>Christmas</span> <time datetime="2026-12-24">Dec 24, 2026</time></li>
+            <li><span>Valentine's Day</span> <time datetime="2027-02-14">Feb 14, 2027</time></li>
+          </ul>
+        </section>
+      </a>
+    </li>
+
+    <li class="card artist-card">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/artist-images/Dionela.png" alt="Dionela">
+        <section class="card-body">
+          <h3>Dionela</h3>
+          <p class="card-label">Performing at</p>
+          <ul class="artist-shows">
+            <li><span>Thanksgiving</span> <time datetime="2026-11-28">Nov 28, 2026</time></li>
+            <li><span>New Year</span> <time datetime="2026-12-30">Dec 30, 2026</time></li>
+            <li><span>Valentine's Day</span> <time datetime="2027-02-14">Feb 14, 2027</time></li>
+          </ul>
+        </section>
+      </a>
+    </li>
+
+    <li class="card artist-card">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/artist-images/Adie.png" alt="Adie">
+        <section class="card-body">
+          <h3>Adie</h3>
+          <p class="card-label">Performing at</p>
+          <ul class="artist-shows">
+            <li><span>Thanksgiving</span> <time datetime="2026-11-28">Nov 28, 2026</time></li>
+            <li><span>Christmas</span> <time datetime="2026-12-24">Dec 24, 2026</time></li>
+            <li><span>Valentine's Day</span> <time datetime="2027-02-14">Feb 14, 2027</time></li>
+          </ul>
+        </section>
+      </a>
+    </li>
+
+    <li class="card supporting-card">
+      <a class="card-link" href="primary.html">
+        <section class="card-body">
+          <h3>Supporting Artists</h3>
+          <ul class="supporting-names">
+            <li>Paseo</li>
+            <li>18 Mins</li>
+            <li>Zest-o</li>
+            <li>Halina</li>
+          </ul>
+        </section>
+      </a>
     </li>
 
   </ul>

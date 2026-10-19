@@ -9,54 +9,113 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="src/2_css/styles.css">
-  <script src="src/3_js/app.js" defer></script>
+  <link rel="stylesheet" href="src/02_css/styles.css">
+  <script src="src/03_js/app.js" defer></script>
 
   <title>Backyard Live's Concert Ticketing System</title>
 </head>
 
 <body>
 
+<header class="site-header page-banner">
+  <img src="src/04_images/backyard_live_events_banner.png" alt="Backyard Live: Upcoming Events" class="logo-banner">
+  <a class="banner-home-link" href="index.html" aria-label="Backyard Live home"></a>
+</header>
+
 <main>
 
-  <h2>Upcoming Events</h2>
+  <h1 class="visually-hidden">Upcoming Events</h1>
 
   <ul class="card-grid">
 
-    <li class="card">
-      <img src="src/4_images/event-images/event1.png" alt="Poster for [Event name 1]">
-      <section class="card-body">
-        <time datetime="2026-11-07T19:00">Sat, Nov 7 · 7:00 PM</time>
-        <h3>[Event name 1]</h3>
-        <p>Performing: [artist1]</p>
-      </section>
+    <li class="card event-card event-halloween">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/event-images/event1.png" alt="Poster for Halloween">
+        <section class="card-body">
+          <h3>Halloween</h3>
+          <time datetime="2026-10-30">Fri, Oct 30, 2026</time>
+          <p class="card-label">Performing</p>
+          <ul class="performers">
+            <li>Paseo</li>
+            <li>18 Mins</li>
+            <li>Zest-o</li>
+            <li>Zack Tabudlo</li>
+            <li>Janine Teñoso</li>
+          </ul>
+        </section>
+      </a>
     </li>
 
-    <li class="card">
-      <img src="src/4_images/event-images/event2.png" alt="Poster for [Event name 2]">
-      <section class="card-body">
-        <time datetime="2026-11-07T19:00">Sat, Nov 7 · 7:00 PM</time>
-        <h3>[Event name 2]</h3>
-        <p>Performing: [artist2]</p>
-      </section>
+    <li class="card event-card event-thanksgiving">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/event-images/event2.png" alt="Poster for Thanksgiving">
+        <section class="card-body">
+          <h3>Thanksgiving</h3>
+          <time datetime="2026-11-28">Sat, Nov 28, 2026</time>
+          <p class="card-label">Performing</p>
+          <ul class="performers">
+            <li>Dionela</li>
+            <li>18 Mins</li>
+            <li>Zest-o</li>
+            <li>Halina</li>
+            <li>Adie</li>
+          </ul>
+        </section>
+      </a>
     </li>
 
-    <li class="card">
-      <img src="src/4_images/event-images/event3.png" alt="Poster for [Event name 3]">
-      <section class="card-body">
-        <time datetime="2026-11-07T19:00">Sat, Nov 7 · 7:00 PM</time>
-        <h3>[Event name 3]</h3>
-        <p>Performing: [artist3]</p>
-      </section>
+    <li class="card event-card event-christmas">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/event-images/event3.png" alt="Poster for Christmas">
+        <section class="card-body">
+          <h3>Christmas</h3>
+          <time datetime="2026-12-24">Thu, Dec 24, 2026</time>
+          <p class="card-label">Performing</p>
+          <ul class="performers">
+            <li>Zest-o</li>
+            <li>Paseo</li>
+            <li>Halina</li>
+            <li>Adie</li>
+            <li>Janine Teñoso</li>
+          </ul>
+        </section>
+      </a>
     </li>
 
-    <li class="card">
-      <img src="src/4_images/event-images/event4.png" alt="Poster for [Event name 4]">
-      <section class="card-body">
-        <time datetime="2026-11-07T19:00">Sat, Nov 7 · 7:00 PM</time>
-        <h3>[Event name 4]</h3>
-        <p>Performing: [artist4]</p>
-      </section>
+    <li class="card event-card event-new-year">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/event-images/event4.png" alt="Poster for New Year">
+        <section class="card-body">
+          <h3>New Year</h3>
+          <time datetime="2026-12-30">Wed, Dec 30, 2026</time>
+          <p class="card-label">Performing</p>
+          <ul class="performers">
+            <li>Zack Tabudlo</li>
+            <li>Dionela</li>
+            <li>18 Mins</li>
+            <li>Zest-o</li>
+            <li>Halina</li>
+          </ul>
+        </section>
+      </a>
+    </li>
+
+    <li class="card event-card event-valentines">
+      <a class="card-link" href="primary.html">
+        <img src="src/04_images/event-images/event5.png" alt="Poster for Valentine's Day">
+        <section class="card-body">
+          <h3>Valentine's Day</h3>
+          <time datetime="2027-02-14">Sun, Feb 14, 2027</time>
+          <p class="card-label">Performing</p>
+          <ul class="performers">
+            <li>Zack Tabudlo</li>
+            <li>Janine Teñoso</li>
+            <li>Dionela</li>
+            <li>Adie</li>
+            <li>Paseo</li>
+          </ul>
+        </section>
+      </a>
     </li>
 
   </ul>
