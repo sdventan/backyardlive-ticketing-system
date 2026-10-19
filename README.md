@@ -79,6 +79,27 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 | [app.js](src/3_js/app.js) | Client-side logic | Checks ticket availability on submit (ticket type chosen, whole-number quantity, per-order max of 10, sold-out and remaining-inventory checks) and copies the mailing address into the billing fields when the checkbox is ticked. Inventory values are placeholders for now. |
 | [styles.css](src/2_css/styles.css) | Shared stylesheet | Dark textured background with a black-and-white theme matching the logo banner. One card per form, white buttons, and a white focus ring on fields. Bebas Neue headings and Courier Prime text. Looping marquee animation with reduced-motion support, fluid base font size, and a mobile layout for narrow screens. |
 
+## Milestone 2 — Development Updates
+
+Milestone 2 focuses on improving the Backyard Live Concert Ticketing System by adding JavaScript validation, updating the ticket purchase forms, and improving the overall user experience.
+
+### Features Added or Updated
+
+- **Event Selection:** Updated the event form so customers select an artist before choosing an available date.
+- **Ticket Availability:** Added JavaScript checks for ticket quantity, ticket type, the maximum of 10 tickets per purchase, and available inventory.
+- **Payment Validation:** Added JavaScript checks for card number format, expiration date, and CVV.
+- **Billing and Mailing Addresses:** Added separate address fields and a checkbox that allows customers to use the same address for both.
+- **Postal Code Validation:** Added a rule requiring postal codes to contain 3–10 characters using letters, numbers, spaces, or hyphens.
+- **Website Design:** Continued improving the layout and event imagery to make the website easier to navigate.
+
+### Current Development Status
+
+The project currently uses HTML for the page structure, CSS for styling, and JavaScript for client-side validation and ticket availability checks.
+
+Ticket inventory values are currently placeholders. Payment validation checks the format of the information entered but does not process actual payments.
+
+The team is continuing to test the forms and integrate the Milestone 2 updates into the shared project.
+
 ## VI. Team Members
 
 | Name | Role |
