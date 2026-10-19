@@ -1,4 +1,4 @@
-<!-- September 16 Session 2 Practice -->
+<!-- September 27 Milestone 1.2 -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -6,22 +6,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../2_css/styles.css">
-  <script src="../3_js/app.js" defer></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet"> 
+  
+  <link rel="stylesheet" href="../02_css/styles.css">
+  <script src="../03_js/app.js" defer></script>
 
   <title>Backyard Live's Concert Ticketing System</title>
 </head>
 
 <body>
+  
+<header class="site-header">
+  <img src="../04_images/backyard_live_logo.png" alt="Backyard Live logo" class="logo-banner">
+  <h1 class="visually-hidden">Backyard Live's Concert Ticketing System</h1>
 
-  <header>
-    <h1>Backyard Live's Concert Ticketing System</h1>
-    <p>Buy your tickets for events now!</p>
-  </header>
+  <section class="image-marquee" aria-hidden="true">
+    <section class="marquee-track">
+      <img src="../04_images/event-images/event1.png" alt="">
+      <img src="../04_images/event-images/event2.png" alt="">
+      <img src="../04_images/event-images/event3.png" alt="">
+      <img src="../04_images/event-images/event4.png" alt="">
+      <img src="../04_images/event-images/event1.png" alt="">
+      <img src="../04_images/event-images/event2.png" alt="">
+      <img src="../04_images/event-images/event3.png" alt="">
+      <img src="../04_images/event-images/event4.png" alt="">
+    </section>
+  </section>
 
-  <main>
+  <p>Buy your tickets for events now!</p>
+</header>
 
-    <section>
+<main>
+
+  <section>
       <h2>Please answer the forms!</h2>
 
       <p>
@@ -78,10 +98,6 @@
 
       </form>
 
-
-      <br><br>
-
-
       <!-- =====================================================
            USER INFO
            ===================================================== -->
@@ -92,34 +108,34 @@
 
           <legend>User Info</legend>
 
-          <label for="name">Name</label>
+          <label for="userName">Name</label>
 
           <input
-            id="name"
-            name="name"
+            id="userName"
+            name="userName"
             type="text"
             required
           >
 
           <br><br>
 
-          <label for="email">Email</label>
+          <label for="userEmailAddress">Email</label>
 
           <input
-            id="email"
-            name="email"
+            id="userEmailAddress"
+            name="userEmailAddress"
             type="text"
             required
           >
 
           <br><br>
 
-          <label for="phoneNumber">Phone Number</label>
+          <label for="userPhoneNumber">Phone Number</label>
 
           <input
-            id="phoneNumber"
-            name="phoneNumber"
-            type="number"
+            id="userPhoneNumber"
+            name="userPhoneNumber"
+            type="tel"
             required
           >
 
@@ -133,10 +149,6 @@
 
       </form>
 
-
-      <br><br>
-
-
       <!-- =====================================================
            CHOOSING TICKET TYPE
            ===================================================== -->
@@ -147,11 +159,11 @@
 
           <legend>Choosing Ticket Type</legend>
 
-          <label for="ticketQuantity"># of Tickets</label>
+          <label for="numOfTicketsBuy"># of Tickets</label>
 
           <input
-            id="ticketQuantity"
-            name="ticketQuantity"
+            id="numOfTicketsBuy"
+            name="numOfTicketsBuy"
             type="number"
             min="1"
             required
@@ -159,11 +171,11 @@
 
           <br><br>
 
-          <label for="ticketType">Type of Ticket</label>
+          <label for="selectedTicketType">Type of Ticket</label>
 
           <select
-            id="ticketType"
-            name="ticketType"
+            id="selectedTicketType"
+            name="selectedTicketType"
             required
           >
             <option value="">Choose a ticket type</option>
@@ -181,10 +193,6 @@
         </fieldset>
 
       </form>
-
-
-      <br><br>
-
 
       <!-- =====================================================
            PAYMENT PROCESSING
@@ -226,29 +234,33 @@
           <input
             id="cardNumber"
             name="cardNumber"
-            type="number"
+            type="text"
+            inputmode="numeric"
+            maxlength="19"
             required
           >
 
           <br><br>
 
-          <label for="expiryDate">Expiry Date</label>
+          <label for="cardExpiryDate">Expiry Date</label>
 
           <input
-            id="expiryDate"
-            name="expiryDate"
-            type="date"
+            id="cardExpiryDate"
+            name="cardExpiryDate"
+            type="month"
             required
           >
 
           <br><br>
 
-          <label for="cvv">CVV</label>
+          <label for="cvvNumber">CVV</label>
 
           <input
-            id="cvv"
-            name="cvv"
-            type="number"
+            id="cvvNumber"
+            name="cvvNumber"
+            type="text"
+            inputmode="numeric"
+            maxlength="3"
             required
           >
 
@@ -277,7 +289,7 @@
 
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <p>&copy; 2026 Backyard Live. All rights reserved.</p>
   </footer>
 

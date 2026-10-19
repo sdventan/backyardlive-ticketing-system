@@ -16,7 +16,7 @@ body {
   font-family: "Courier Prime", "Courier New", Courier, monospace;
   line-height: 1.5;
   color: #FFFFFF;
-  background-image: url("../4_images/app-background.jpg");
+  background-image: url("../04_images/app-background.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: scroll;
@@ -44,6 +44,26 @@ body {
   margin: 0 auto 8px;
 }
 
+/* Banner whose Backyard Live logo (top-left corner) links to the homepage.
+   Percentages match where the logo sits in the banner image, so it lines up at any width. */
+.page-banner {
+  position: relative;
+}
+
+.banner-home-link {
+  position: absolute;
+  left: 1.6%;
+  top: 6%;
+  width: 25%;
+  height: 16%;
+  border-radius: 6px;
+}
+
+.banner-home-link:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -63,19 +83,20 @@ body {
   margin-bottom: 24px;
 }
 
+/* Spacing is a margin on each poster (not gap) so the loop is seamless */
 .marquee-track {
   display: flex;
-  gap: 10px;
   width: max-content;
-  animation: scroll-left 20s linear infinite;
+  animation: scroll-left 38s linear infinite;
 }
 
 .marquee-track img {
-  width: 400px;
-  height: 240px;
+  width: 600px;
+  height: 400px;
+  margin-right: 20px;
   object-fit: cover;
-  border: 4px solid #FFFFFF;
-  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
   flex-shrink: 0;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
 }
@@ -282,8 +303,9 @@ main {
   }
 
   .marquee-track img {
-    width: 220px;
-    height: 140px;
+    width: 330px;
+    height: 220px;
+    margin-right: 14px;
   }
 
   h2 {
@@ -383,7 +405,7 @@ main > section:first-of-type p {
   text-decoration: none;
   color: #000000;
   background-color: #FFFFFF;
-  border: 2px solid #FFFFFF;
+  border: 1px solid #FFFFFF;
   border-radius: 6px;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -433,26 +455,235 @@ main > section:first-of-type p {
   }
 }
 
-/* Grid */
+/* Grid: 3 cards per row, and a shorter last row is centered */
 .card-grid {
   list-style: none;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.card {
+  flex: 0 1 calc((100% - 2 * 2.5rem) / 3);
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.card-body h3 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 400; /* Bebas is already bold */
+  letter-spacing: 2px;
+  line-height: 1;
   margin: 0;
-  padding: 0 1rem 2rem;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);   /* desktop */
-  gap: 1.25rem;
 }
-.card { border: 1px solid #ccc; border-radius: 8px; overflow: hidden; }
-.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.card-body { padding: 0.75rem 1rem 1rem; }
-.card-body h3 { font-family: "Bebas Neue", sans-serif; margin: 0.25rem 0; }
 
-/* Tablet: 2 columns */
+.card-body time {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Small label above the performer list */
+main p.card-label {
+  margin: 1.25rem 0 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Performers as a plain two-column list, so they don't look clickable */
+.performers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Keep each name on one line */
+.performers li {
+  break-inside: avoid;
+  white-space: nowrap;
+}
+
+/* Cards glow blood red on hover by default (artist cards) */
+.card {
+  --card-accent: #8A0303;
+}
+
+/* Each event's accent color is the main color of its poster.
+   It colors the event title and the card's hover glow. */
+.event-halloween {
+  --card-accent: #C93515;
+}
+
+.event-thanksgiving {
+  --card-accent: #E99649;
+}
+
+.event-christmas {
+  --card-accent: #CD1117;
+}
+
+.event-new-year {
+  --card-accent: #D88439;
+}
+
+.event-valentines {
+  --card-accent: #C70A1D;
+}
+
+.event-card h3 {
+  color: var(--card-accent);
+}
+
+/* The whole card is a link to the ticket forms */
+.card-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Hover (and keyboard focus) lights the card up in its accent color */
+.card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--card-accent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--card-accent) 55%, transparent);
+  transform: translateY(-4px);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}
+
+/* Artists page: square photos and a list of each artist's shows */
+.artist-card img {
+  aspect-ratio: 1 / 1;
+}
+
+.artist-shows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* If a show name and its date don't fit on one line, the date moves below it */
+.artist-shows li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1rem;
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+}
+
+.artist-shows span {
+  white-space: nowrap;
+}
+
+.artist-shows li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Same date style as the event cards, but on the same line as the show name */
+.artist-shows time {
+  margin-top: 0;
+  margin-left: auto;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Supporting artists: names only, centered in the card */
+.supporting-card .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.supporting-names {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 2px;
+  line-height: 1.4;
+}
+
+/* Tablet: 2 cards per row */
 @media (max-width: 900px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid {
+    gap: 1.5rem;
+  }
+
+  .card {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
 }
 
-/* Phone: 1 column */
-@media (max-width: 480px) {
-  .card-grid { grid-template-columns: 1fr; gap: 1rem; }
+/* Phone: 1 card per row */
+@media (max-width: 600px) {
+  .card {
+    flex-basis: 100%;
+  }
+
+  .performers {
+    column-gap: 1rem;
+  }
+}
+
+/* Very small phones: one performer per line */
+@media (max-width: 360px) {
+  .performers {
+    columns: 1;
+  }
 }
