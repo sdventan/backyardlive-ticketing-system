@@ -98,7 +98,7 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 | [backend.js](backend/backend.js) | Week 8 local backend | Three business rules: no tickets for past or sold-out events; 1–10 tickets per order and no more than what is left; 20% higher prices for events with 3 or more main artists. `processTicketOrder` receives one order and checks the input before applying the rules. Not connected to the website yet. |
 | [test-backend.js](backend/test-backend.js) | Week 8 backend tests | 13 tests: 2 valid, 6 invalid, and 5 boundary cases. Run with `node backend/test-backend.js`. |
 
-## Milestone 2 — Development Updates
+## VI. Ongoing Development Progress
 
 Milestone 2 focuses on improving the Backyard Live Concert Ticketing System by adding JavaScript validation, updating the ticket purchase forms, and improving the overall user experience.
 
@@ -111,15 +111,11 @@ Milestone 2 focuses on improving the Backyard Live Concert Ticketing System by a
 - **Postal Code Validation:** Added a rule requiring postal codes to contain 3–10 characters using letters, numbers, spaces, or hyphens.
 - **Website Design:** Continued improving the layout and event imagery to make the website easier to navigate.
 
-### Current Development Status
+### Current Project Status
 
-The project currently uses HTML for the page structure, CSS for styling, and JavaScript for client-side validation and ticket availability checks.
+The project currently uses HTML for the page structure, CSS for styling, and JavaScript for client-side validation and ticket availability checks. Ticket inventory values are currently placeholders. Payment validation checks the format of the information entered but does not process actual payments. The team is continuing to test the forms and integrate the Milestone 2 updates into the shared project.
 
-Ticket inventory values are currently placeholders. Payment validation checks the format of the information entered but does not process actual payments.
-
-The team is continuing to test the forms and integrate the Milestone 2 updates into the shared project.
-
-## VI. Team Members
+## VII. Team Members
 
 | Name | Role |
 |--------------------|-----------------------------|
