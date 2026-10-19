@@ -315,18 +315,122 @@ main > section:first-of-type p {
   margin-right: 8px;
 }
 
-/* Buttons */
-.home { text-align: center; padding: 2rem 1rem; }
-.intro { max-width: 40rem; margin: 0 auto 1.5rem; }
-.home-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+/* Homepage */
+.home { text-align: center; padding: 0 0 2rem; }
+
+/* Homepage heading and description side by side, always the same height.
+   The heading's lines stretch to the top and bottom of the description. */
+.home-intro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4rem;
+  align-items: stretch;
+  width: min(1500px, 92%);
+  margin: 1rem auto 2.5rem;
+  text-align: left;
+}
+
+.home-intro h1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(3rem, 7.8vw, 5.25rem);
+  font-weight: 400; /* Bebas is already bold */
+  letter-spacing: 2px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.home-intro .tagline {
+  font-size: 0.6em;
+}
+
+/* The description's paragraphs also spread to the heading's top and bottom */
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Grows with the screen so the text stays about as tall as the heading */
+.intro p {
+  margin: 0 0 1em;
+  font-size: clamp(1rem, 0.55rem + 0.78vw, 1.35rem);
+  text-align: right;
+}
+
+.intro p:last-child {
+  margin-bottom: 0;
+}
+
+.home-buttons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
 .button {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 1.4rem;
+  min-width: 18rem;
+  padding: 1rem 2.5rem;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  text-align: center;
   text-decoration: none;
-  border: 2px solid currentColor;
+  color: #000000;
+  background-color: #FFFFFF;
+  border: 2px solid #FFFFFF;
   border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Red on hover, and when reached with the keyboard */
+.button:hover,
+.button:focus-visible {
+  color: #FFFFFF;
+  background-color: #8A0303;
+  border-color: #8A0303;
+}
+
+.button:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 3px;
+}
+
+/* Tablets and small laptops: heading above the description.
+   Side by side, the heading can't grow to the description's height here. */
+@media (max-width: 1200px) {
+  .home-intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .intro p {
+    text-align: left;
+  }
+}
+
+/* Phones: smaller heading, full-width buttons */
+@media (max-width: 600px) {
+  .home-intro h1 {
+    font-size: 3rem;
+  }
+
+  .home-buttons {
+    gap: 1rem;
+    padding: 0 16px;
+  }
+
+  .button {
+    width: 100%;
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    font-size: 1.6rem;
+  }
 }
 
 /* Grid */
