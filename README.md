@@ -45,15 +45,28 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 | [Responsibility Notes](docs/03-system-design/responsibility-notes.docx) | What each tier (presentation, application, data) owns and does, and what it must not do. |
 | [Exception Paths](docs/03-system-design/exception-paths.docx) | The 11 known failure points (E1–E11), which ones end the transaction, and how the system recovers from each. |
 
+### Testing
+
+| Document | Description |
+|---|---|
+| [Week 8 Backend Testing](docs/week8-backend-testing.md) | How to run the backend tests, the business rules they check, and expected vs. actual results for all 13 test cases. |
+
 ## IV. Repository Structure
 
 ```
 ├── README.md
-├── primary.html            # Working copy: all new changes go here
+├── index.html              # Homepage: banner, description, and links to events and artists
+├── events.html             # Upcoming events grid
+├── artists.html            # Performing artists grid
+├── primary.html            # Working copy of the ticket forms: all new changes go here
+├── backend/
+│   ├── backend.js          # Business rules for ticket orders
+│   └── test-backend.js     # Backend tests: valid, invalid, and boundary cases
 ├── docs/
 │   ├── 01-project-foundation/
 │   ├── 02-project-requirements/
-│   └── 03-system-design/
+│   ├── 03-system-design/
+│   └── week8-backend-testing.md
 └── src/
     ├── 1_html/             # Dated snapshots of primary.html, one per class session / milestone
     ├── 2_css/
@@ -70,6 +83,9 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 
 | File | Stage | Progress Made |
 |---|---|---|
+| [index.html](index.html) | Homepage | Logo banner, a short description of Backyard Live, and buttons to Upcoming Events and Performing Artists. |
+| [events.html](events.html) | Upcoming events | Grid of event cards with a poster, date and time, event name, and performers. Event details are placeholders for now. |
+| [artists.html](artists.html) | Performing artists | Grid of artist cards with when and in which event each artist performs. Artist details are placeholders for now. |
 | [primary.html](primary.html) | Current working file | Latest version of the site. All new changes start here. |
 | [sep14_session1_practice.html](src/1_html/sep14_session1_practice.html) | Semantic HTML basics | Built the page skeleton with `header`, `main`, `section`, and `footer`. Added the page title and a written description of the ticket purchase process. No forms or styling yet. |
 | [sep16_session2_practice.html](src/1_html/sep16_session2_practice.html) | Forms and native constraints | Added the four ticket purchase forms: Choose Event, User Info, Choosing Ticket Type, and Payment Processing. Each form uses a `fieldset`, `legend`, labels tied to inputs, dropdowns, `required` fields, and its own submit button. Still unstyled. |
@@ -78,6 +94,8 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 | [oct5_session1_practice.html](src/1_html/oct5_session1_practice.html) | JavaScript validation | Linked `app.js`. Added mailing address fields, split billing address into street, city, state, and ZIP, added a "billing same as mailing" checkbox, and an on-page message under the ticket form. |
 | [app.js](src/3_js/app.js) | Client-side logic | Checks ticket availability on submit (ticket type chosen, whole-number quantity, per-order max of 10, sold-out and remaining-inventory checks) and copies the mailing address into the billing fields when the checkbox is ticked. Inventory values are placeholders for now. |
 | [styles.css](src/2_css/styles.css) | Shared stylesheet | Dark textured background with a black-and-white theme matching the logo banner. One card per form, white buttons, and a white focus ring on fields. Bebas Neue headings and Courier Prime text. Looping marquee animation with reduced-motion support, fluid base font size, and a mobile layout for narrow screens. |
+| [backend.js](backend/backend.js) | Week 8 local backend | Three business rules: no tickets for past or sold-out events; 1–10 tickets per order and no more than what is left; 20% higher prices for events with 3 or more main artists. `processTicketOrder` receives one order and checks the input before applying the rules. Not connected to the website yet. |
+| [test-backend.js](backend/test-backend.js) | Week 8 backend tests | 13 tests: 2 valid, 6 invalid, and 5 boundary cases. Run with `node backend/test-backend.js`. |
 
 ## Milestone 2 — Development Updates
 
