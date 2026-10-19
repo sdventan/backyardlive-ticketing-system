@@ -227,29 +227,90 @@
 
           <br><br>
 
+          
+          <div class="form-row">
+          <div class="form-group">
           <label for="cardExpiryDate">Expiry Date</label>
-
           <input
-            id="cardExpiryDate"
-            name="cardExpiryDate"
-            type="month"
-            required
+          id="cardExpiryDate"
+          name="cardExpiryDate"
+          type="month"
+          required
           >
+          </div>
 
-          <br><br>
+         <div class="form-group">
+         <label for="cvvNumber">CVV</label>
+         <input
+         id="cvvNumber"
+         name="cvvNumber"
+         type="text"
+         inputmode="numeric"
+         maxlength="4"
+        required
+        >
+        </div>
+        </div>
 
-          <label for="cvvNumber">CVV</label>
+
+          <label for="billingAddress">Billing Address</label>
 
           <input
-            id="cvvNumber"
-            name="cvvNumber"
+         id="billingAddress"
+         name="billingAddress"
+         type="text"
+         required
+         >
+
+        <br><br>
+
+        <label for="billingAddCity">City</label>
+
+            <input
+            id="billingAddCity"
+            name="billingAddCity"
             type="text"
-            inputmode="numeric"
-            maxlength="4"
             required
+            >
+
+            <br><br>
+
+            
+          <div class="form-row">
+          <div class="form-group">
+          <label for="billingAddState">State</label>
+          <input
+          id="billingAddState"
+          name="billingAddState"
+          type="text"
+          required
           >
+          </div>
+
+          <div class="form-group">
+          <label for="billingAddZip">Zip Code</label>
+          <input
+          id="billingAddZip"
+          name="billingAddZip"
+          type="text"
+          required
+          >
+          </div>
+          </div>
 
           <br><br>
+
+          <label class="address-checkbox">
+          <input
+          id="mailingSameAsBilling"
+          name="mailingSameAsBilling"
+          type="checkbox"
+          >
+          <span>Mailing address same as billing address</span>
+          </label>
+
+            <br><br>
+          
           <label for="userMailingAddress">Mailing Address</label>
 
           <input
@@ -270,80 +331,35 @@
 
           <br><br>
 
-          <label for="userMailingAddState">State</label>
+          
+         <div class="form-row">
+         <div class="form-group">
+         <label for="userMailingAddState">State</label>
+         <input
+         id="userMailingAddState"
+         name="userMailingAddState"
+         type="text"
+         >
+         </div>
 
-          <input
-  id="userMailingAddState"
-  name="userMailingAddState"
-  type="text"
-          >
+        <div class="form-group">
+        <label for="userMailingAddZip">Zip Code</label>
+        <input
+        id="userMailingAddZip"
+        name="userMailingAddZip"
+        type="text"
+        >
+        </div>
+        </div>
 
-          <br><br>
-
-          <label for="userMailingAddZip">Zip Code</label>
-
-          <input
-          id="userMailingAddZip"
-          name="userMailingAddZip"
-          type="text"
-          >
 
           <br><br>
           
-          <label>
-          <input
-          id="billingSameAsMailing"
-          name="billingSameAsMailing"
-          type="checkbox"
-          >
-          Billing address same as mailing address
-          </label>
+          
 
           <br>
           
-         <label for="billingAddress">Billing Address</label>
-
-         <input
-         id="billingAddress"
-         name="billingAddress"
-         type="text"
-         required
-         >
-
-        <br><br>
-
-        <label for="billingAddCity">City</label>
-
-        <input
-        id="billingAddCity"
-        name="billingAddCity"
-        type="text"
-        required
-        >
-
-        <br><br>
-
-        <label for="billingAddState">State</label>
-
-        <input
-        id="billingAddState"
-        name="billingAddState"
-        type="text"
-        required
-        >
-
-        <br><br>
-
-       <label for="billingAddZip">Zip Code</label>
-
-       <input
-       id="billingAddZip"
-       name="billingAddZip"
-       type="text"
-       required
-       >
-
-       <br><br>
+         
 
           <p id="paymentMessage" aria-live="polite"></p>
 
