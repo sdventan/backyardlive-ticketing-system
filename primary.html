@@ -1,4 +1,4 @@
-<!-- Primary working file: make all new changes here, then copy into pages/ with a dated name -->
+<!-- Primary working file: make all new changes here, then copy into src/1_html/ with a dated name -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -97,7 +97,7 @@
            USER INFO
            ===================================================== -->
 
-      <form method="get">
+      <form id="userInfoForm" method="get">
 
         <fieldset>
 
@@ -119,7 +119,7 @@
           <input
             id="userEmailAddress"
             name="userEmailAddress"
-            type="text"
+            type="email"
             required
           >
 
@@ -135,6 +135,8 @@
           >
 
           <br><br>
+
+          <p id="userInfoMessage" aria-live="polite"></p>
 
           <button type="submit">
             Submit User Info
@@ -181,7 +183,7 @@
 
           <br><br>
 
-          <p id="ticketMessage"></p>
+          <p id="ticketMessage" aria-live="polite"></p>
           
           <button type="submit">
             Submit Ticket Selection
@@ -195,7 +197,7 @@
            PAYMENT PROCESSING
            ===================================================== -->
 
-      <form method="get">
+      <form id="paymentForm" method="get">
 
         <fieldset>
 
@@ -257,7 +259,7 @@
             name="cvvNumber"
             type="text"
             inputmode="numeric"
-            maxlength="3"
+            maxlength="4"
             required
           >
 
@@ -355,7 +357,9 @@
        required
        >
 
-       <br><br> 
+       <br><br>
+
+          <p id="paymentMessage" aria-live="polite"></p>
 
           <button type="submit">
             Submit Payment

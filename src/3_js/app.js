@@ -1,7 +1,7 @@
 // Inventory (placeholder starting values)
 let ticketInventoryGeneral = 100;
 let ticketInventoryVIP = 20;
-let ticketInventoryPremium = 5;
+let ticketInventoryPremium = 50;
 
 // Max tickets one purchase can include
 let maxTicketsAllowed = 10;
@@ -102,4 +102,117 @@ if (billingSameAsMailing) {
       billingZip.value = "";
     }
   });
+}
+
+// User info form
+const userInfoForm = document.querySelector("#userInfoForm");
+const userInfoMessage = document.querySelector("#userInfoMessage");
+
+function checkUserInfo(name, email, phone) {
+  if (name.trim().length < 2) {
+    return { ok: false, message: "Please enter your full name." };
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    return { ok: false, message: "Please enter a valid email, like name@example.com." };
+  }
+
+  // Works for any country: optional +, then 7-15 digits.
+  // Spaces, dashes, and parentheses are allowed and not counted.
+  const phoneDigits = phone.replace(/[\s\-()]/g, "");
+
+  if (!/^\+?\d{7,15}$/.test(phoneDigits)) {
+    return { ok: false, message: "Please enter a phone number with 7 to 15 digits." };
+  }
+
+  return { ok: true, message: "User info accepted!" };
+}
+
+function handleUserInfoSubmit(event) {
+  event.preventDefault();
+
+  const result = checkUserInfo(
+    document.querySelector("#userName").value,
+    document.querySelector("#userEmailAddress").value,
+    document.querySelector("#userPhoneNumber").value
+  );
+
+  userInfoMessage.textContent = result.message;
+}
+
+if (userInfoForm) {
+  userInfoForm.addEventListener("submit", handleUserInfoSubmit);
+}
+
+// Payment form
+const paymentForm = document.querySelector("#paymentForm");
+const paymentMessage = document.querySelector("#paymentMessage");
+
+// Works for any country: 3-10 letters, numbers, spaces, or hyphens
+function isValidPostalCode(postalCode) {
+  return /^[A-Za-z0-9 -]{3,10}$/.test(postalCode.trim());
+}
+
+function checkPayment(payment, today = new Date()) {
+  if (payment.cardName.trim().length < 2) {
+    return { ok: false, message: "Please enter the name on the card." };
+  }
+
+  const cardDigits = payment.cardNumber.replace(/[\s-]/g, "");
+
+  if (!/^\d{13,19}$/.test(cardDigits)) {
+    return { ok: false, message: "Card number must be 13 to 19 digits." };
+  }
+
+  if (!/^\d{4}-\d{2}$/.test(payment.cardExpiryDate)) {
+    return { ok: false, message: "Please enter the expiry date as YYYY-MM." };
+  }
+
+  // A card works until the end of its expiry month
+  const [expiryYear, expiryMonth] = payment.cardExpiryDate.split("-").map(Number);
+  const expiryMonths = expiryYear * 12 + expiryMonth;
+  const currentMonths = today.getFullYear() * 12 + (today.getMonth() + 1);
+
+  if (expiryMonths < currentMonths) {
+    return { ok: false, message: "This card has expired." };
+  }
+
+  if (!/^\d{3,4}$/.test(payment.cvvNumber)) {
+    return { ok: false, message: "CVV must be 3 or 4 digits." };
+  }
+
+  if (payment.mailingZip.trim() !== "" && !isValidPostalCode(payment.mailingZip)) {
+    return {
+      ok: false,
+      message: "Mailing postal code must be 3 to 10 letters, numbers, spaces, or hyphens."
+    };
+  }
+
+  if (!isValidPostalCode(payment.billingZip)) {
+    return {
+      ok: false,
+      message: "Billing postal code must be 3 to 10 letters, numbers, spaces, or hyphens."
+    };
+  }
+
+  return { ok: true, message: "Payment info accepted!" };
+}
+
+function handlePaymentSubmit(event) {
+  event.preventDefault();
+
+  const result = checkPayment({
+    cardName: document.querySelector("#cardName").value,
+    cardNumber: document.querySelector("#cardNumber").value,
+    cardExpiryDate: document.querySelector("#cardExpiryDate").value,
+    cvvNumber: document.querySelector("#cvvNumber").value,
+    mailingZip: mailingZip.value,
+    billingZip: billingZip.value
+  });
+
+  paymentMessage.textContent = result.message;
+}
+
+if (paymentForm) {
+  paymentForm.addEventListener("submit", handlePaymentSubmit);
 }
