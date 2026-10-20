@@ -33,309 +33,353 @@
     <a class="button" href="events.html">Upcoming Events</a>
   </section>
 
-  <section id="checkoutForms" hidden>
+  <section id="checkoutForms" class="checkout-layout" hidden>
 
-    <section id="eventSummary" class="event-summary">
-      <img id="eventPoster" alt="">
-      <section class="event-summary-body">
-        <p class="card-label">Your event</p>
-        <h2 id="eventName"></h2>
-        <time id="eventDate"></time>
-        <p id="eventPricing" class="event-pricing"></p>
-        <p class="card-label">Performing</p>
-        <ul id="eventLineup" class="performers"></ul>
-        <a class="change-event" href="events.html">Change Event</a>
-      </section>
+    <section class="checkout-forms">
+
+      <!-- =====================================================
+           USER INFO
+           ===================================================== -->
+
+      <form id="userInfoForm" method="get">
+
+        <fieldset>
+
+          <legend>User Info</legend>
+
+          <label for="userName">Name</label>
+
+          <input
+            id="userName"
+            name="userName"
+            type="text"
+            required
+          >
+
+          <br><br>
+
+          <label for="userEmailAddress">Email</label>
+
+          <input
+            id="userEmailAddress"
+            name="userEmailAddress"
+            type="email"
+            required
+          >
+
+          <br><br>
+
+          <label for="userPhoneNumber">Phone Number</label>
+
+          <section class="phone-row">
+            <select
+              id="userPhoneCountry"
+              name="userPhoneCountry"
+              aria-label="Country code"
+            >
+              <option value="+63" selected>+63 PH</option>
+              <option value="+1">+1 US</option>
+              <option value="+44">+44 UK</option>
+              <option value="+61">+61 AU</option>
+              <option value="+65">+65 SG</option>
+              <option value="+60">+60 MY</option>
+              <option value="+62">+62 ID</option>
+              <option value="+66">+66 TH</option>
+              <option value="+84">+84 VN</option>
+              <option value="+81">+81 JP</option>
+              <option value="+82">+82 KR</option>
+              <option value="+86">+86 CN</option>
+              <option value="+852">+852 HK</option>
+              <option value="+886">+886 TW</option>
+              <option value="+91">+91 IN</option>
+              <option value="+971">+971 AE</option>
+              <option value="+966">+966 SA</option>
+              <option value="+974">+974 QA</option>
+              <option value="+49">+49 DE</option>
+              <option value="+33">+33 FR</option>
+              <option value="+34">+34 ES</option>
+              <option value="+39">+39 IT</option>
+            </select>
+
+            <input
+              id="userPhoneNumber"
+              name="userPhoneNumber"
+              type="tel"
+              placeholder="917 123 4567"
+              required
+            >
+          </section>
+
+          <p id="userInfoMessage" class="form-message" aria-live="polite"></p>
+
+          <button type="submit">
+            Submit User Info
+          </button>
+
+        </fieldset>
+
+      </form>
+
+      <!-- =====================================================
+           CHOOSING TICKET TYPE
+           ===================================================== -->
+
+      <form id="ticketForm" method="get" hidden>
+
+        <fieldset>
+
+          <legend>Choosing Ticket Type</legend>
+
+          <label for="numOfTicketsBuy"># of Tickets</label>
+
+          <input
+            id="numOfTicketsBuy"
+            name="numOfTicketsBuy"
+            type="number"
+            min="1"
+            required
+          >
+
+          <br><br>
+
+          <label for="selectedTicketType">Type of Ticket</label>
+
+          <select
+            id="selectedTicketType"
+            name="selectedTicketType"
+            required
+          >
+            <option value="">Choose a Ticket Type</option>
+            <option value="general">General Admission</option>
+            <option value="premium">Premium</option>
+            <option value="vip">VIP</option>
+          </select>
+
+          <input id="eventId" name="eventId" type="hidden">
+
+          <p id="ticketTotal" class="ticket-total"></p>
+
+          <p id="ticketMessage" class="form-message" aria-live="polite"></p>
+
+          <button type="submit">
+            Submit Ticket Selection
+          </button>
+
+          <button class="back-button" type="button" data-back-to="1">
+            Back
+          </button>
+
+        </fieldset>
+
+      </form>
+
+      <!-- =====================================================
+           PAYMENT PROCESSING
+           ===================================================== -->
+
+      <form id="paymentForm" method="get" hidden>
+
+        <fieldset>
+
+          <legend>Payment Processing</legend>
+
+          <label for="paymentMethod">Method of Payment</label>
+
+          <select
+            id="paymentMethod"
+            name="paymentMethod"
+            required
+          >
+            <option value="">Choose a Payment Method</option>
+            <option value="credit">Credit Card</option>
+            <option value="debit">Debit Card</option>
+          </select>
+
+          <br><br>
+
+          <label for="cardName">Cardholder Name</label>
+
+          <input
+            id="cardName"
+            name="cardName"
+            type="text"
+            required
+          >
+
+          <br><br>
+
+          <label for="cardNumber">Card Number</label>
+
+          <input
+            id="cardNumber"
+            name="cardNumber"
+            type="text"
+            inputmode="numeric"
+            maxlength="19"
+            required
+          >
+
+          <br><br>
+
+          <section class="form-row">
+            <section class="form-group">
+              <label for="cardExpiryDate">Expiry Date</label>
+              <input
+                id="cardExpiryDate"
+                name="cardExpiryDate"
+                type="text"
+                inputmode="numeric"
+                placeholder="MM/YY"
+                maxlength="5"
+                autocomplete="cc-exp"
+                required
+              >
+            </section>
+
+            <section class="form-group">
+              <label for="cvvNumber">CVV</label>
+              <input
+                id="cvvNumber"
+                name="cvvNumber"
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                required
+              >
+            </section>
+          </section>
+
+          <br><br>
+
+          <label for="billingAddress">Billing Address</label>
+
+          <input
+            id="billingAddress"
+            name="billingAddress"
+            type="text"
+            required
+          >
+
+          <br><br>
+
+          <label for="billingAddCity">City</label>
+
+          <input
+            id="billingAddCity"
+            name="billingAddCity"
+            type="text"
+            required
+          >
+
+          <br><br>
+
+          <section class="form-row">
+            <section class="form-group">
+              <label for="billingAddState">State</label>
+              <input
+                id="billingAddState"
+                name="billingAddState"
+                type="text"
+                required
+              >
+            </section>
+
+            <section class="form-group">
+              <label for="billingAddZip">Zip Code</label>
+              <input
+                id="billingAddZip"
+                name="billingAddZip"
+                type="text"
+                required
+              >
+            </section>
+          </section>
+
+          <label class="address-checkbox">
+            <input
+              id="mailingSameAsBilling"
+              name="mailingSameAsBilling"
+              type="checkbox"
+            >
+            <span>Mailing address same as billing address</span>
+          </label>
+
+          <section id="mailingAddressFields" class="mailing-address">
+            <label for="userMailingAddress">Mailing Address</label>
+
+            <input
+              id="userMailingAddress"
+              name="userMailingAddress"
+              type="text"
+            >
+
+            <br><br>
+
+            <label for="userMailingAddCity">City</label>
+
+            <input
+              id="userMailingAddCity"
+              name="userMailingAddCity"
+              type="text"
+            >
+
+            <br><br>
+
+            <section class="form-row">
+              <section class="form-group">
+                <label for="userMailingAddState">State</label>
+                <input
+                  id="userMailingAddState"
+                  name="userMailingAddState"
+                  type="text"
+                >
+              </section>
+
+              <section class="form-group">
+                <label for="userMailingAddZip">Zip Code</label>
+                <input
+                  id="userMailingAddZip"
+                  name="userMailingAddZip"
+                  type="text"
+                >
+              </section>
+            </section>
+          </section>
+
+          <p id="paymentMessage" class="form-message" aria-live="polite"></p>
+
+          <button type="submit">
+            Submit Payment
+          </button>
+
+          <button class="back-button" type="button" data-back-to="2">
+            Back
+          </button>
+
+        </fieldset>
+
+      </form>
+
     </section>
 
-    <h2 class="forms-heading">Please answer the forms!</h2>
-
-    <!-- =====================================================
-         USER INFO
-         ===================================================== -->
-
-    <form id="userInfoForm" method="get">
-
-      <fieldset>
-
-        <legend>User Info</legend>
-
-        <label for="userName">Name</label>
-
-        <input
-          id="userName"
-          name="userName"
-          type="text"
-          required
-        >
-
-        <br><br>
-
-        <label for="userEmailAddress">Email</label>
-
-        <input
-          id="userEmailAddress"
-          name="userEmailAddress"
-          type="email"
-          required
-        >
-
-        <br><br>
-
-        <label for="userPhoneNumber">Phone Number</label>
-
-        <input
-          id="userPhoneNumber"
-          name="userPhoneNumber"
-          type="tel"
-          required
-        >
-
-        <br><br>
-
-        <p id="userInfoMessage" aria-live="polite"></p>
-
-        <button type="submit">
-          Submit User Info
-        </button>
-
-      </fieldset>
-
-    </form>
-
-    <!-- =====================================================
-         CHOOSING TICKET TYPE
-         ===================================================== -->
-
-    <form id="ticketForm" method="get">
-
-      <fieldset>
-
-        <legend>Choosing Ticket Type</legend>
-
-        <label for="numOfTicketsBuy"># of Tickets</label>
-
-        <input
-          id="numOfTicketsBuy"
-          name="numOfTicketsBuy"
-          type="number"
-          min="1"
-          required
-        >
-
-        <br><br>
-
-        <label for="selectedTicketType">Type of Ticket</label>
-
-        <select
-          id="selectedTicketType"
-          name="selectedTicketType"
-          required
-        >
-          <option value="">Choose a ticket type</option>
-          <option value="general">General Admission</option>
-          <option value="premium">Premium</option>
-          <option value="vip">VIP</option>
-        </select>
-
-        <br><br>
-
-        <input id="eventId" name="eventId" type="hidden">
-
-        <p id="ticketTotal"></p>
-
-        <p id="ticketMessage" aria-live="polite"></p>
-        
-        <button type="submit">
-          Submit Ticket Selection
-        </button>
-
-      </fieldset>
-
-    </form>
-
-    <!-- =====================================================
-         PAYMENT PROCESSING
-         ===================================================== -->
-
-    <form id="paymentForm" method="get">
-
-      <fieldset>
-
-        <legend>Payment Processing</legend>
-
-        <label for="paymentMethod">Method of Payment</label>
-
-        <select
-          id="paymentMethod"
-          name="paymentMethod"
-          required
-        >
-          <option value="">Choose a payment method</option>
-          <option value="credit">Credit Card</option>
-          <option value="debit">Debit Card</option>
-        </select>
-
-        <br><br>
-
-        <label for="cardName">Card Name</label>
-
-        <input
-          id="cardName"
-          name="cardName"
-          type="text"
-          required
-        >
-
-        <br><br>
-
-        <label for="cardNumber">Card Number</label>
-
-        <input
-          id="cardNumber"
-          name="cardNumber"
-          type="text"
-          inputmode="numeric"
-          maxlength="19"
-          required
-        >
-
-        <br><br>
-
-        <section class="form-row">
-          <section class="form-group">
-            <label for="cardExpiryDate">Expiry Date</label>
-            <input
-              id="cardExpiryDate"
-              name="cardExpiryDate"
-              type="month"
-              required
-            >
-          </section>
-
-          <section class="form-group">
-            <label for="cvvNumber">CVV</label>
-            <input
-              id="cvvNumber"
-              name="cvvNumber"
-              type="text"
-              inputmode="numeric"
-              maxlength="4"
-              required
-            >
-          </section>
+    <aside class="checkout-event">
+      <section id="eventSummary" class="event-summary">
+        <img id="eventPoster" alt="">
+        <section class="event-summary-body">
+          <p class="card-label">Your event</p>
+          <h2 id="eventName"></h2>
+          <time id="eventDate"></time>
+          <p id="eventPricing" class="event-pricing"></p>
+          <p class="card-label">Performing</p>
+          <ul id="eventLineup" class="performers"></ul>
+          <a class="change-event" href="events.html">Change Event</a>
         </section>
+      </section>
 
-        <br><br>
-
-        <label for="billingAddress">Billing Address</label>
-
-        <input
-          id="billingAddress"
-          name="billingAddress"
-          type="text"
-          required
-        >
-
-        <br><br>
-
-        <label for="billingAddCity">City</label>
-
-        <input
-          id="billingAddCity"
-          name="billingAddCity"
-          type="text"
-          required
-        >
-
-        <br><br>
-
-        <section class="form-row">
-          <section class="form-group">
-            <label for="billingAddState">State</label>
-            <input
-              id="billingAddState"
-              name="billingAddState"
-              type="text"
-              required
-            >
-          </section>
-
-          <section class="form-group">
-            <label for="billingAddZip">Zip Code</label>
-            <input
-              id="billingAddZip"
-              name="billingAddZip"
-              type="text"
-              required
-            >
-          </section>
-        </section>
-
-        <br><br>
-
-        <label class="address-checkbox">
-          <input
-            id="mailingSameAsBilling"
-            name="mailingSameAsBilling"
-            type="checkbox"
-          >
-          <span>Mailing address same as billing address</span>
-        </label>
-
-        <br><br>
-
-        <label for="userMailingAddress">Mailing Address</label>
-
-        <input
-          id="userMailingAddress"
-          name="userMailingAddress"
-          type="text"
-        >
-
-        <br><br>
-
-        <label for="userMailingAddCity">City</label>
-
-        <input
-          id="userMailingAddCity"
-          name="userMailingAddCity"
-          type="text"
-        >
-
-        <br><br>
-
-        <section class="form-row">
-          <section class="form-group">
-            <label for="userMailingAddState">State</label>
-            <input
-              id="userMailingAddState"
-              name="userMailingAddState"
-              type="text"
-            >
-          </section>
-
-          <section class="form-group">
-            <label for="userMailingAddZip">Zip Code</label>
-            <input
-              id="userMailingAddZip"
-              name="userMailingAddZip"
-              type="text"
-            >
-          </section>
-        </section>
-
-        <br><br>
-
-        <p id="paymentMessage" aria-live="polite"></p>
-
-        <button type="submit">
-          Submit Payment
-        </button>
-
-      </fieldset>
-
-    </form>
+      <section id="seatMapPanel" class="seat-map" hidden>
+        <img id="seatMapImage" alt="">
+      </section>
+    </aside>
 
   </section>
 
