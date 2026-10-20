@@ -149,6 +149,19 @@ legend {
   color: #FFFFFF;
 }
 
+/* Country code dropdown beside the phone number */
+.phone-row {
+  display: flex;
+  gap: 10px;
+}
+
+.phone-row select {
+  width: auto;
+  flex-shrink: 0;
+  padding-right: 34px;
+  background-position: right 12px center;
+}
+
 /* Two fields side by side, like Expiry Date + CVV or State + Zip Code */
 .form-row {
   display: flex;
@@ -194,6 +207,19 @@ select {
   color-scheme: dark;
 }
 
+/* Our own dropdown arrow instead of the browser's, so it sits 14px from the right edge
+   (the same space the text has on the left) */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
 select option {
   background-color: #000000;
   color: #FFFFFF;
@@ -207,11 +233,23 @@ select:focus {
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
+/* Greyed-out fields that can't be typed in (mailing address while it copies billing) */
+input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Mailing labels fade along with their fields while the address copies billing */
+.mailing-address.is-disabled label {
+  opacity: 0.45;
+}
+
 /* "Mailing address same as billing address" checkbox and its text on one line */
 .address-checkbox {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin: 2rem 0; /* same space above and below, so it sits centered between the fields */
   font-weight: 400;
   cursor: pointer;
 }
@@ -237,24 +275,28 @@ select:focus {
   font-weight: 400;
 }
 
+/* Form buttons look like the homepage buttons: white, Bebas Neue, blood red on hover */
 button[type="submit"] {
   display: block;
   width: 100%;
-  padding: 12px 20px;
-  font: inherit;
-  font-weight: 700;
-  font-size: 1.05rem;
+  padding: 1rem 2.5rem;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2rem;
+  font-weight: 400; /* Bebas is already bold */
+  letter-spacing: 2px;
   color: #000000;
-  background: #FFFFFF;
+  background-color: #FFFFFF;
   border: 1px solid #FFFFFF;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* Matches the white-on-black logo banner */
-button[type="submit"]:hover {
-  background-color: #D4D4D4;
+button[type="submit"]:hover,
+button[type="submit"]:focus-visible {
+  color: #FFFFFF;
+  background-color: #8A0303;
+  border-color: #8A0303;
 }
 
 button[type="submit"]:focus-visible {
@@ -468,11 +510,17 @@ main > section:first-of-type p {
     padding: 0 16px;
   }
 
-  .button {
+  .button,
+  button[type="submit"] {
     width: 100%;
     min-width: 0;
     padding: 0.85rem 1rem;
     font-size: 1.6rem;
+  }
+
+  /* Slightly smaller so "Submit Ticket Selection" stays on one line */
+  button[type="submit"] {
+    font-size: 1.4rem;
   }
 }
 
@@ -725,18 +773,94 @@ main p.card-label {
   }
 }
 
-/* Very small phones: one performer per line */
+/* Very small phones: one performer per line, smaller form buttons */
 @media (max-width: 360px) {
   .performers {
     columns: 1;
   }
+
+  button[type="submit"] {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+  }
 }
 
 /* Checkout: the event the customer picked, shown above the forms */
-/* Same width as the forms below, with the full poster on top like the event cards */
+/* Checkout: one form at a time on the left, and on the right the "Your Event" card
+   (User Info, Payment) or the seat map (Ticket Type) */
+.checkout-layout:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 560px);
+  justify-content: center;
+  gap: 3rem;
+  align-items: start;
+  margin: 2.5rem auto 0;
+}
+
+/* Only one form shows at a time, so no space under it; this lets the sticky
+   panel on the right stop exactly at the form's bottom edge */
+.checkout-forms form {
+  margin-bottom: 0;
+}
+
+/* A form shorter than the panel beside it (User Info, Ticket Type) sits vertically
+   centered next to it. The longer Payment form is unaffected. */
+.checkout-forms {
+  align-self: center;
+}
+
+/* The right-hand panel stays in place while a long form (Payment) scrolls.
+   app.js sets "top" so it sits centered in the window. On short screens it can't be
+   taller than the window, so it scrolls inside instead. */
+.checkout-event {
+  position: sticky;
+  top: 2rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  border-radius: 10px;
+}
+
+/* Seat map beside the Ticket Type form, in the same kind of card as the event */
+.seat-map {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Keeps the map's own shape (it's taller than it is wide) so nothing gets cut off */
+.seat-map img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Back button under the Submit button: outlined so Submit stays the main action */
+.back-button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0.7rem 1rem;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  border-color: #FFFFFF;
+}
+
+/* The event the customer picked: poster on top, details below */
 .event-summary {
   max-width: 640px;
-  margin: 2rem auto;
+  margin: 0 auto;
   background: rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 10px;
@@ -788,10 +912,6 @@ main p.event-pricing {
   color: #FFFFFF;
 }
 
-.forms-heading {
-  text-align: center;
-}
-
 /* Shown instead of the forms when no event was picked */
 .no-event {
   max-width: 640px;
@@ -801,4 +921,54 @@ main p.event-pricing {
 
 .no-event .button {
   margin-top: 1rem;
+}
+
+/* Ticket total: centered and large, like the price on a ticket.
+   Equal space above and below so it sits evenly between the fields and the button. */
+.ticket-total {
+  margin: 1.75rem 0;
+  text-align: center;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+}
+
+/* Same gap above every form button whether or not the total and message are showing */
+form button[type="submit"] {
+  margin-top: 1.75rem;
+}
+
+/* Form messages: centered above the button, red for errors and green for success */
+main p.form-message {
+  margin: 1.75rem 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.form-message.is-error {
+  color: #FF5C5C;
+}
+
+.form-message.is-success {
+  color: #7ED99A;
+}
+
+/* Empty total and messages take up no space */
+.ticket-total:empty,
+.form-message:empty {
+  display: none;
+}
+
+/* Tablets and phones: no room for two columns, so the event card goes above the forms */
+@media (max-width: 1000px) {
+  .checkout-layout:not([hidden]) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .checkout-event {
+    position: static;
+    order: -1;
+    max-height: none;
+  }
 }

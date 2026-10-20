@@ -113,10 +113,8 @@ function calculateTotal(event, ticketType, quantity) {
   };
 }
 
-function checkAvailability(event, quantity, ticketType) {
-  if (!ticketType || !Object.hasOwn(BASE_PRICES, ticketType)) {
-    return { ok: false, message: "Please choose a ticket type." };
-  }
+// Quantity rules that don't depend on the ticket type: a whole number from 1 to 10
+function checkQuantity(quantity) {
   if (!Number.isInteger(quantity) || quantity < 1) {
     return { ok: false, message: "Enter a whole number of 1 or more." };
   }
@@ -125,6 +123,18 @@ function checkAvailability(event, quantity, ticketType) {
       ok: false,
       message: `You can buy at most ${maxTicketsAllowed} tickets per purchase.`
     };
+  }
+  return { ok: true, message: "" };
+}
+
+function checkAvailability(event, quantity, ticketType) {
+  if (!ticketType || !Object.hasOwn(BASE_PRICES, ticketType)) {
+    return { ok: false, message: "Please choose a ticket type." };
+  }
+
+  const quantityCheck = checkQuantity(quantity);
+  if (!quantityCheck.ok) {
+    return quantityCheck;
   }
 
   const available = event.stock[ticketType] || 0;
@@ -364,11 +374,74 @@ function initCheckoutEvent() {
     .join("");
   document.querySelector("#eventId").value = selectedEvent.id;
 
+  // Seat map for the Ticket Type step: headliner shows have their own map with higher prices
+  const seatMap = document.querySelector("#seatMapImage");
+  seatMap.src = prices.isHeadliner
+    ? "src/04_images/backyard_live_seatmap_headliner.png"
+    : "src/04_images/backyard_live_seatmap_normal.png";
+  seatMap.alt = `Venue map with standing zones: VIP ₱${prices.vip.toLocaleString()} (20 people, closest to the stage), ` +
+    `Premium ₱${prices.premium.toLocaleString()} (50 people, middle section), ` +
+    `General ₱${prices.general.toLocaleString()} (100 people, outer section).`;
+  seatMap.addEventListener("load", centerEventCard);
+
   // Event accent color for the summary title
   document.querySelector("#eventSummary").classList.add(`event-${selectedEvent.id.replace(/^evt-/, "")}`);
 
   checkoutForms.hidden = false;
+
+  // Keep the right-hand panel centered in the window while a long form scrolls
+  centerEventCard();
+  window.addEventListener("resize", centerEventCard);
+  poster.addEventListener("load", centerEventCard);
 }
+
+// Sets where the sticky right-hand panel stops so it sits in the middle of the window.
+// If the panel is taller than the window, it sticks 32px from the top instead.
+function centerEventCard() {
+  const panel = document.querySelector(".checkout-event");
+  if (!panel) return;
+
+  const top = Math.max(32, (window.innerHeight - panel.offsetHeight) / 2);
+  panel.style.top = `${Math.round(top)}px`;
+}
+
+
+// ============================================================================
+// Checkout Steps: one form at a time
+// 1. User Info (event card) -> 2. Ticket Type (seat map) -> 3. Payment (event card)
+// ============================================================================
+
+function showCheckoutStep(step) {
+  const eventCard = document.querySelector("#eventSummary");
+  const seatMap = document.querySelector("#seatMapPanel");
+  if (!eventCard || !seatMap) return; // older pages show every form at once
+
+  const forms = [
+    document.querySelector("#userInfoForm"),
+    document.querySelector("#ticketForm"),
+    document.querySelector("#paymentForm")
+  ];
+
+  forms.forEach((form, i) => {
+    form.hidden = i !== step - 1;
+  });
+
+  // The seat map shows while choosing tickets; the event card shows otherwise
+  seatMap.hidden = step !== 2;
+  eventCard.hidden = step === 2;
+  centerEventCard();
+
+  // Start the new step at the top, with the cursor in its first field
+  document.querySelector("#checkoutForms").scrollIntoView({ block: "start" });
+  forms[step - 1].querySelector("input, select").focus({ preventScroll: true });
+}
+
+// Back buttons return to the step named in data-back-to
+document.querySelectorAll(".back-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    showCheckoutStep(Number(button.dataset.backTo));
+  });
+});
 
 
 // ============================================================================
@@ -394,12 +467,33 @@ function initTicketPricesDisplay() {
   if (typeSelect) {
     Array.from(typeSelect.options).forEach((opt) => {
       const val = opt.value.toLowerCase();
-      if (val === "general") opt.textContent = `General Admission — ₱${prices.general.toLocaleString()}`;
-      if (val === "premium") opt.textContent = `Premium — ₱${prices.premium.toLocaleString()}`;
-      if (val === "vip") opt.textContent = `VIP — ₱${prices.vip.toLocaleString()}`;
+      if (val === "general") opt.textContent = `General Admission (₱${prices.general.toLocaleString()})`;
+      if (val === "premium") opt.textContent = `Premium (₱${prices.premium.toLocaleString()})`;
+      if (val === "vip") opt.textContent = `VIP (₱${prices.vip.toLocaleString()})`;
     });
   }
 }
+
+
+// ============================================================================
+// Form Messages: red for errors, green for success
+// ============================================================================
+
+function showFormMessage(messageEl, text, ok) {
+  messageEl.textContent = text;
+  messageEl.classList.toggle("is-error", !ok);
+  messageEl.classList.toggle("is-success", ok);
+}
+
+function clearFormMessage(messageEl) {
+  messageEl.textContent = "";
+  messageEl.classList.remove("is-error", "is-success");
+}
+
+// Payment only goes through after User Info and Ticket Type were each accepted.
+// Editing either form again means it has to be submitted again.
+let userInfoAccepted = false;
+let ticketsAccepted = false;
 
 
 // ============================================================================
@@ -417,18 +511,22 @@ function handleTicketSubmit(event) {
   const quantity = Number(quantityInput.value);
   const ticketType = typeSelect.value;
 
+  // Refresh the total first, in case the fields were filled without typing (e.g. autofill)
+  updateTicketTotal();
+
   const result = checkAvailability(storedEvent, quantity, ticketType);
-  ticketMessage.textContent = result.message;
+  showFormMessage(ticketMessage, result.message, result.ok);
+  ticketsAccepted = result.ok;
 
   if (result.ok) {
-    const pricing = calculateTotal(storedEvent, ticketType, quantity);
-    ticketMessage.textContent += ` Total: ₱${pricing.total.toLocaleString("en-US")}`;
     localStorage.setItem("backyard_order_data", JSON.stringify({ ticketType, quantity }));
     initOrderSummary(); // Keep summary in sync immediately
+    showCheckoutStep(3);
   }
 }
 
-// Running total that updates as the quantity or ticket type changes
+// Checks the ticket choice as the customer types or picks a ticket type:
+// shows an error right away, or the total once the choice is valid
 function updateTicketTotal() {
   const ticketTotal = document.querySelector("#ticketTotal");
   const storedEvent = JSON.parse(localStorage.getItem("backyard_selected_event") || "null");
@@ -437,7 +535,27 @@ function updateTicketTotal() {
   const quantity = Number(quantityInput.value);
   const ticketType = typeSelect.value;
 
-  if (!ticketType || !Number.isInteger(quantity) || quantity < 1) {
+  // Nothing typed yet: no total and no message
+  if (quantityInput.value.trim() === "") {
+    ticketTotal.textContent = "";
+    clearFormMessage(ticketMessage);
+    return;
+  }
+
+  // Before a ticket type is picked, only the 1-10 rule can be checked
+  const result = ticketType
+    ? checkAvailability(storedEvent, quantity, ticketType)
+    : checkQuantity(quantity);
+
+  if (!result.ok) {
+    ticketTotal.textContent = "";
+    showFormMessage(ticketMessage, result.message, false);
+    return;
+  }
+
+  clearFormMessage(ticketMessage);
+
+  if (!ticketType) {
     ticketTotal.textContent = "";
     return;
   }
@@ -450,6 +568,7 @@ if (ticketForm) {
   ticketForm.addEventListener("submit", handleTicketSubmit);
   quantityInput.addEventListener("input", updateTicketTotal);
   typeSelect.addEventListener("change", updateTicketTotal);
+  ticketForm.addEventListener("input", () => { ticketsAccepted = false; });
 }
 
 
@@ -517,20 +636,42 @@ if (billingSameAsMailing) {
 // Checkout page: billing address comes first, so this copies billing into mailing.
 // (The older dated pages in src/01_html still use the checkbox above.)
 const mailingSameAsBilling = document.querySelector("#mailingSameAsBilling");
+const billingFields = [billingAddress, billingCity, billingState, billingZip];
+const mailingFields = [mailingAddress, mailingCity, mailingState, mailingZip];
+
+// While the box is checked, the mailing fields are greyed out and copy the billing fields
+function syncMailingWithBilling() {
+  const same = mailingSameAsBilling.checked;
+
+  // Grey out the mailing labels too, not just the fields
+  document.querySelector("#mailingAddressFields").classList.toggle("is-disabled", same);
+
+  mailingFields.forEach((field, i) => {
+    field.disabled = same;
+    if (same) {
+      field.value = billingFields[i].value;
+    }
+  });
+}
 
 if (mailingSameAsBilling) {
   mailingSameAsBilling.addEventListener("change", function () {
-    if (mailingSameAsBilling.checked) {
-      mailingAddress.value = billingAddress.value;
-      mailingCity.value = billingCity.value;
-      mailingState.value = billingState.value;
-      mailingZip.value = billingZip.value;
-    } else {
-      mailingAddress.value = "";
-      mailingCity.value = "";
-      mailingState.value = "";
-      mailingZip.value = "";
+    // Unchecking gives back empty mailing fields to fill in
+    if (!mailingSameAsBilling.checked) {
+      mailingFields.forEach((field) => {
+        field.value = "";
+      });
     }
+    syncMailingWithBilling();
+  });
+
+  // Keep the copy up to date if the billing address is edited after checking the box
+  billingFields.forEach((field) => {
+    field.addEventListener("input", function () {
+      if (mailingSameAsBilling.checked) {
+        syncMailingWithBilling();
+      }
+    });
   });
 }
 
@@ -542,15 +683,25 @@ if (mailingSameAsBilling) {
 const userInfoForm = document.querySelector("#userInfoForm");
 const userInfoMessage = document.querySelector("#userInfoMessage");
 
-function checkUserInfo(name, email, phone) {
+function checkUserInfo(name, email, phone, countryCode = "") {
   if (name.trim().length < 2) {
     return { ok: false, message: "Please enter your full name." };
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
     return { ok: false, message: "Please enter a valid email, like name@example.com." };
   }
+  // Spaces, dashes, and parentheses are allowed and not counted
   const phoneDigits = phone.replace(/[\s\-()]/g, "");
-  if (!/^\+?\d{7,15}$/.test(phoneDigits)) {
+
+  if (countryCode) {
+    // With a country code picked: the number itself is 6-14 digits,
+    // and code + number is at most 15 digits (the international maximum)
+    const codeDigits = countryCode.replace(/\D/g, "");
+    if (!/^\d{6,14}$/.test(phoneDigits) || codeDigits.length + phoneDigits.length > 15) {
+      return { ok: false, message: "Please enter a valid phone number (numbers only, 6 to 14 digits)." };
+    }
+  } else if (!/^\+?\d{7,15}$/.test(phoneDigits)) {
+    // Older pages without the dropdown: optional +, then 7-15 digits
     return { ok: false, message: "Please enter a phone number with 7 to 15 digits." };
   }
   return { ok: true, message: "User info accepted!" };
@@ -558,16 +709,27 @@ function checkUserInfo(name, email, phone) {
 
 function handleUserInfoSubmit(event) {
   event.preventDefault();
+  // The country code dropdown sits beside the number (older pages don't have it)
+  const countryCode = document.querySelector("#userPhoneCountry");
+  const phoneNumber = document.querySelector("#userPhoneNumber").value;
+
   const result = checkUserInfo(
     document.querySelector("#userName").value,
     document.querySelector("#userEmailAddress").value,
-    document.querySelector("#userPhoneNumber").value
+    phoneNumber,
+    countryCode ? countryCode.value : ""
   );
-  userInfoMessage.textContent = result.message;
+  showFormMessage(userInfoMessage, result.message, result.ok);
+  userInfoAccepted = result.ok;
+
+  if (result.ok) {
+    showCheckoutStep(2);
+  }
 }
 
 if (userInfoForm) {
   userInfoForm.addEventListener("submit", handleUserInfoSubmit);
+  userInfoForm.addEventListener("input", () => { userInfoAccepted = false; });
 }
 
 
@@ -590,11 +752,22 @@ function checkPayment(payment, today = new Date()) {
   if (!/^\d{13,19}$/.test(cardDigits)) {
     return { ok: false, message: "Card number must be 13 to 19 digits." };
   }
-  if (!/^\d{4}-\d{2}$/.test(payment.cardExpiryDate)) {
-    return { ok: false, message: "Please enter the expiry date as YYYY-MM." };
+  // MM/YY like on the card (the older pages' month picker gives YYYY-MM)
+  let expiryYear;
+  let expiryMonth;
+  const cardStyle = payment.cardExpiryDate.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+  const monthPicker = payment.cardExpiryDate.match(/^(\d{4})-(\d{2})$/);
+
+  if (cardStyle) {
+    expiryMonth = Number(cardStyle[1]);
+    expiryYear = 2000 + Number(cardStyle[2]);
+  } else if (monthPicker) {
+    expiryYear = Number(monthPicker[1]);
+    expiryMonth = Number(monthPicker[2]);
+  } else {
+    return { ok: false, message: "Please enter the expiry date as MM/YY, like 07/30." };
   }
 
-  const [expiryYear, expiryMonth] = payment.cardExpiryDate.split("-").map(Number);
   const expiryMonths = expiryYear * 12 + expiryMonth;
   const currentMonths = today.getFullYear() * 12 + (today.getMonth() + 1);
 
@@ -619,8 +792,25 @@ function checkPayment(payment, today = new Date()) {
   return { ok: true, message: "Payment info accepted!" };
 }
 
+// Sends the customer back to a step that still needs submitting, with a message there
+function sendBackToStep(step, messageEl, message) {
+  showCheckoutStep(step);
+  showFormMessage(messageEl, message, false);
+}
+
 function handlePaymentSubmit(event) {
   event.preventDefault();
+
+  // The earlier forms have to be accepted first (skipped on older pages without them)
+  if (userInfoForm && !userInfoAccepted) {
+    sendBackToStep(1, userInfoMessage, "Please submit your user info again before paying.");
+    return;
+  }
+
+  if (ticketForm && !ticketsAccepted) {
+    sendBackToStep(2, ticketMessage, "Please submit your ticket selection again before paying.");
+    return;
+  }
 
   // Validate payment fields
   const result = checkPayment({
@@ -633,7 +823,7 @@ function handlePaymentSubmit(event) {
   });
 
   if (!result.ok) {
-    paymentMessage.textContent = result.message;
+    showFormMessage(paymentMessage, result.message, false);
     return;
   }
 
@@ -642,7 +832,7 @@ function handlePaymentSubmit(event) {
   const orderData = JSON.parse(localStorage.getItem("backyard_order_data") || "null");
 
   if (!storedEvent || !orderData) {
-    paymentMessage.textContent = "Payment accepted!";
+    showFormMessage(paymentMessage, "Please choose your tickets before paying.", false);
     return;
   }
 
@@ -650,7 +840,7 @@ function handlePaymentSubmit(event) {
   const liveEvent = allEvents.find((e) => e.id === storedEvent.id);
 
   if (!liveEvent || liveEvent.stock[orderData.ticketType] < orderData.quantity) {
-    paymentMessage.textContent = "Payment failed: This ticket type just sold out. Please select another event.";
+    showFormMessage(paymentMessage, "Payment failed: This ticket type just sold out. Please select another event.", false);
     return;
   }
 
@@ -669,11 +859,21 @@ function handlePaymentSubmit(event) {
   };
   localStorage.setItem("backyard_confirmed_order", JSON.stringify(confirmedOrder));
 
-  paymentMessage.textContent = `Payment successful! Order ID: ${orderId}. Your tickets have been reserved.`;
+  showFormMessage(paymentMessage, `Payment successful! Order ID: ${orderId}. Your tickets have been reserved.`, true);
 }
 
 if (paymentForm) {
   paymentForm.addEventListener("submit", handlePaymentSubmit);
+}
+
+// Expiry date types like on the card: digits only, with the "/" added automatically (0730 -> 07/30)
+const cardExpiryInput = document.querySelector("#cardExpiryDate");
+
+if (cardExpiryInput && cardExpiryInput.type === "text") {
+  cardExpiryInput.addEventListener("input", function () {
+    const digits = cardExpiryInput.value.replace(/\D/g, "").slice(0, 4);
+    cardExpiryInput.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+  });
 }
 
 
