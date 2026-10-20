@@ -484,7 +484,7 @@ function initOrderSummary() {
 
 
 // ============================================================================
-// Billing Address Same as Mailing Address
+// Billing / Mailing Address "Same As" Checkboxes
 // ============================================================================
 
 const billingSameAsMailing = document.querySelector("#billingSameAsMailing");
@@ -510,6 +510,26 @@ if (billingSameAsMailing) {
       billingCity.value = "";
       billingState.value = "";
       billingZip.value = "";
+    }
+  });
+}
+
+// Checkout page: billing address comes first, so this copies billing into mailing.
+// (The older dated pages in src/01_html still use the checkbox above.)
+const mailingSameAsBilling = document.querySelector("#mailingSameAsBilling");
+
+if (mailingSameAsBilling) {
+  mailingSameAsBilling.addEventListener("change", function () {
+    if (mailingSameAsBilling.checked) {
+      mailingAddress.value = billingAddress.value;
+      mailingCity.value = billingCity.value;
+      mailingState.value = billingState.value;
+      mailingZip.value = billingZip.value;
+    } else {
+      mailingAddress.value = "";
+      mailingCity.value = "";
+      mailingState.value = "";
+      mailingZip.value = "";
     }
   });
 }

@@ -149,8 +149,15 @@ legend {
   color: #FFFFFF;
 }
 
+/* Two fields side by side, like Expiry Date + CVV or State + Zip Code */
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
 .form-group {
-  margin-bottom: 18px;
+  flex: 1;
+  min-width: 0;
 }
 
 label {
@@ -198,6 +205,21 @@ select:focus {
   outline: none;
   border-color: #FFFFFF;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* "Mailing address same as billing address" checkbox and its text on one line */
+.address-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.address-checkbox input {
+  width: auto;
+  margin: 0;
+  flex-shrink: 0;
 }
 
 .checkbox-row {
@@ -330,12 +352,6 @@ main > section:first-of-type p {
   font-size: calc(1.05rem + 2px);
   font-weight: 700;
 }
-/* Billing same as mailing checkbox */
-#billingSameAsMailing {
-  width: auto;
-  display: inline-block;
-  margin-right: 8px;
-}
 
 /* Homepage */
 .home { text-align: center; padding: 0 0 2rem; }
@@ -436,8 +452,13 @@ main > section:first-of-type p {
   }
 }
 
-/* Phones: smaller heading, full-width buttons */
+/* Phones: smaller heading, full-width buttons, paired fields stacked */
 @media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
   .home-intro h1 {
     font-size: 3rem;
   }
