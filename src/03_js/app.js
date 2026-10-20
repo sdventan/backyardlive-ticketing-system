@@ -155,10 +155,10 @@ function initEventsGrid() {
   eventsList.forEach((event) => {
     const soldOut = isEventSoldOut(event);
     const li = document.createElement("li");
-    const slug = event.name.toLowerCase().replace(/[\s']/g, "-");
+    const slug = event.id.replace(/^evt-/, "");
     li.className = `card event-card event-${slug} ${soldOut ? "sold-out" : ""}`;
 
-    const allPerformers = [...event.sideArtists, ...event.mainArtists]
+    const allPerformers = [...event.mainArtists, ...event.sideArtists]
       .map((name) => `<li>${name}</li>`)
       .join("");
 
@@ -225,10 +225,10 @@ function initArtistsPage() {
     const showsHtml = matchingShows
       .map((e) => `
         <li>
-          <a href="primary.html?eventId=${encodeURIComponent(e.id)}" class="artist-show-link" style="color: inherit; text-decoration: underline;">
+          <a href="primary.html?eventId=${encodeURIComponent(e.id)}" class="artist-show-link event-${e.id.replace(/^evt-/, "")}">
             <span>${e.name}</span>
+            <time datetime="${e.dateTime.slice(0, 10)}">${e.displayDate.replace(/^[A-Za-z]+,\s*/, "")}</time>
           </a>
-          <time datetime="${e.dateTime.slice(0, 10)}">${e.displayDate.replace(/^[A-Za-z]+,\s*/, "")}</time>
         </li>
       `)
       .join("");
@@ -248,12 +248,8 @@ function initArtistsPage() {
 
     // Clicking an artist card toggles multi-select filtering
     li.addEventListener("click", (e) => {
-      // Don't toggle filter if user directly clicked a specific show link
+      // A show link goes to checkout (the event is in the link), so don't toggle the filter
       if (e.target.closest(".artist-show-link")) {
-        const targetShow = matchingShows.find((s) => e.target.textContent.includes(s.name));
-        if (targetShow) {
-          localStorage.setItem("backyard_selected_event", JSON.stringify(targetShow));
-        }
         return;
       }
 
@@ -316,42 +312,62 @@ function initArtistsPage() {
 
 
 // ============================================================================
-// Auto-Fill Choose Event Form from Selected Event
+// Checkout: Show the Event Chosen on the Events or Artists Page
+// - The event comes from the link, e.g. primary.html?eventId=evt-halloween
 // ============================================================================
 
-function initCheckoutEventAutoFill() {
-  const artistSelect = document.querySelector("#artistName");
-  const dateInput = document.querySelector("#availableDate");
-  if (!artistSelect || !dateInput) return;
+function getEventFromUrl() {
+  const eventId = new URLSearchParams(window.location.search).get("eventId");
+  return getEvents().find((e) => e.id === eventId) || null;
+}
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const eventId = urlParams.get("eventId");
-  const allEvents = getEvents();
+function initCheckoutEvent() {
+  const checkoutForms = document.querySelector("#checkoutForms");
+  const noEventMessage = document.querySelector("#noEventMessage");
+  if (!checkoutForms || !noEventMessage) return;
 
-  let selectedEvent = allEvents.find((e) => e.id === eventId);
+  const selectedEvent = getEventFromUrl();
+
+  // No tickets for a missing, past, or sold-out event (same rule as the backend)
+  let problem = "";
   if (!selectedEvent) {
-    selectedEvent = JSON.parse(localStorage.getItem("backyard_selected_event") || "null");
+    problem = "Please choose an event first";
+  } else if (new Date(selectedEvent.dateTime) <= new Date()) {
+    problem = "That event has already happened";
+  } else if (isEventSoldOut(selectedEvent)) {
+    problem = "Sorry, that event is sold out";
   }
 
-  if (selectedEvent) {
-    localStorage.setItem("backyard_selected_event", JSON.stringify(selectedEvent));
-
-    // Replace placeholder [artist1], [artist2] with real lineup
-    artistSelect.innerHTML = `<option value="">Choose an artist</option>`;
-    [...selectedEvent.mainArtists, ...selectedEvent.sideArtists].forEach((artist) => {
-      const opt = document.createElement("option");
-      opt.value = artist;
-      opt.textContent = artist;
-      artistSelect.appendChild(opt);
-    });
-
-    if (selectedEvent.mainArtists.length > 0) {
-      artistSelect.value = selectedEvent.mainArtists[0];
-    }
-    if (selectedEvent.dateTime) {
-      dateInput.value = selectedEvent.dateTime.slice(0, 10);
-    }
+  if (problem) {
+    localStorage.removeItem("backyard_selected_event");
+    noEventMessage.querySelector("h2").textContent = problem;
+    noEventMessage.hidden = false;
+    return;
   }
+
+  localStorage.setItem("backyard_selected_event", JSON.stringify(selectedEvent));
+
+  const prices = getTicketPrices(selectedEvent);
+  const poster = document.querySelector("#eventPoster");
+  const date = document.querySelector("#eventDate");
+
+  poster.src = selectedEvent.image;
+  poster.alt = `Poster for ${selectedEvent.name}`;
+  document.querySelector("#eventName").textContent = selectedEvent.name;
+  date.dateTime = selectedEvent.dateTime.slice(0, 10);
+  date.textContent = selectedEvent.displayDate;
+  document.querySelector("#eventPricing").textContent = prices.isHeadliner
+    ? "Headliner Show: 20% Higher Ticket Prices"
+    : "Standard Ticket Prices";
+  document.querySelector("#eventLineup").innerHTML = [...selectedEvent.mainArtists, ...selectedEvent.sideArtists]
+    .map((name) => `<li>${name}</li>`)
+    .join("");
+  document.querySelector("#eventId").value = selectedEvent.id;
+
+  // Event accent color for the summary title
+  document.querySelector("#eventSummary").classList.add(`event-${selectedEvent.id.replace(/^evt-/, "")}`);
+
+  checkoutForms.hidden = false;
 }
 
 
@@ -412,8 +428,28 @@ function handleTicketSubmit(event) {
   }
 }
 
+// Running total that updates as the quantity or ticket type changes
+function updateTicketTotal() {
+  const ticketTotal = document.querySelector("#ticketTotal");
+  const storedEvent = JSON.parse(localStorage.getItem("backyard_selected_event") || "null");
+  if (!ticketTotal || !storedEvent) return;
+
+  const quantity = Number(quantityInput.value);
+  const ticketType = typeSelect.value;
+
+  if (!ticketType || !Number.isInteger(quantity) || quantity < 1) {
+    ticketTotal.textContent = "";
+    return;
+  }
+
+  const pricing = calculateTotal(storedEvent, ticketType, quantity);
+  ticketTotal.textContent = `Total: ₱${pricing.total.toLocaleString("en-US")}`;
+}
+
 if (ticketForm) {
   ticketForm.addEventListener("submit", handleTicketSubmit);
+  quantityInput.addEventListener("input", updateTicketTotal);
+  typeSelect.addEventListener("change", updateTicketTotal);
 }
 
 
@@ -629,7 +665,7 @@ if (paymentForm) {
 document.addEventListener("DOMContentLoaded", () => {
   initEventsGrid();
   initArtistsPage();
-  initCheckoutEventAutoFill();
+  initCheckoutEvent();
   initTicketPricesDisplay();
   initOrderSummary();
 });
