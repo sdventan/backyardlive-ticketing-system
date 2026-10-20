@@ -19,361 +19,327 @@
 
 <body>
   
-<header class="site-header">
+<header class="site-header page-banner">
+  <img src="src/04_images/backyard_live_banner_primary.png" alt="Backyard Live: Buy Tickets Now!" class="logo-banner">
+  <a class="banner-home-link" href="index.html" aria-label="Backyard Live home"></a>
   <h1 class="visually-hidden">Backyard Live's Concert Ticketing System</h1>
-
-  <p>Buy your tickets for events now!</p>
 </header>
 
 <main>
 
-  <section>
-      <h2>Please answer the forms!</h2>
+  <section id="noEventMessage" class="no-event" hidden>
+    <h2>Please choose an event first</h2>
+    <p>Pick a show from Upcoming Events or from an artist's page to start buying tickets.</p>
+    <a class="button" href="events.html">Upcoming Events</a>
+  </section>
 
+  <section id="checkoutForms" hidden>
+
+    <section id="eventSummary" class="event-summary">
+      <img id="eventPoster" alt="">
+      <section class="event-summary-body">
+        <p class="card-label">Your event</p>
+        <h2 id="eventName"></h2>
+        <time id="eventDate"></time>
+        <p id="eventPricing" class="event-pricing"></p>
+        <p class="card-label">Performing</p>
+        <ul id="eventLineup" class="performers"></ul>
+        <a class="change-event" href="events.html">Change Event</a>
+      </section>
     </section>
 
-    <section>
+    <h2 class="forms-heading">Please answer the forms!</h2>
 
-      <!-- =====================================================
-           CHOOSE EVENT
-           ===================================================== -->
+    <!-- =====================================================
+         USER INFO
+         ===================================================== -->
 
-      <form method="get">
+    <form id="userInfoForm" method="get">
 
-        <fieldset>
+      <fieldset>
 
-          <legend>Choose Event</legend>
+        <legend>User Info</legend>
 
-          <label for="artistName">Artist</label>
+        <label for="userName">Name</label>
 
-          <select
-          id="artistName"
-          name="artistName"
+        <input
+          id="userName"
+          name="userName"
+          type="text"
           required
-          >
-          <option value="">Choose an artist</option>
-          <option value="artist1">[artist1]</option>
-          <option value="artist2">[artist2]</option>
-          <option value="artist3">[artist3]</option>
-          <option value="artist4">[artist4]</option>
-          </select>
-
-          <br><br>
-
-          <label for="availableDate">Available Date</label>
-
-          <input
-          id="availableDate"
-          name="availableDate"
-          type="date"
-          required
-          >
-
-          <br><br>
-
-          <button type="submit">
-            Submit Event
-          </button>
-
-        </fieldset>
-
-      </form>
-
-      <!-- =====================================================
-           USER INFO
-           ===================================================== -->
-
-      <form id="userInfoForm" method="get">
-
-        <fieldset>
-
-          <legend>User Info</legend>
-
-          <label for="userName">Name</label>
-
-          <input
-            id="userName"
-            name="userName"
-            type="text"
-            required
-          >
-
-          <br><br>
-
-          <label for="userEmailAddress">Email</label>
-
-          <input
-            id="userEmailAddress"
-            name="userEmailAddress"
-            type="email"
-            required
-          >
-
-          <br><br>
-
-          <label for="userPhoneNumber">Phone Number</label>
-
-          <input
-            id="userPhoneNumber"
-            name="userPhoneNumber"
-            type="tel"
-            required
-          >
-
-          <br><br>
-
-          <p id="userInfoMessage" aria-live="polite"></p>
-
-          <button type="submit">
-            Submit User Info
-          </button>
-
-        </fieldset>
-
-      </form>
-
-      <!-- =====================================================
-           CHOOSING TICKET TYPE
-           ===================================================== -->
-
-      <form id="ticketForm" method="get">
-
-        <fieldset>
-
-          <legend>Choosing Ticket Type</legend>
-
-          <label for="numOfTicketsBuy"># of Tickets</label>
-
-          <input
-            id="numOfTicketsBuy"
-            name="numOfTicketsBuy"
-            type="number"
-            min="1"
-            required
-          >
-
-          <br><br>
-
-          <label for="selectedTicketType">Type of Ticket</label>
-
-          <select
-            id="selectedTicketType"
-            name="selectedTicketType"
-            required
-          >
-            <option value="">Choose a ticket type</option>
-            <option value="general">General Admission</option>
-            <option value="premium">Premium</option>
-            <option value="vip">VIP</option>
-          </select>
-
-          <br><br>
-
-          <p id="ticketMessage" aria-live="polite"></p>
-          
-          <button type="submit">
-            Submit Ticket Selection
-          </button>
-
-        </fieldset>
-
-      </form>
-
-      <!-- =====================================================
-           PAYMENT PROCESSING
-           ===================================================== -->
-
-      <form id="paymentForm" method="get">
-
-        <fieldset>
-
-          <legend>Payment Processing</legend>
-
-          <label for="paymentMethod">Method of Payment</label>
-
-          <select
-            id="paymentMethod"
-            name="paymentMethod"
-            required
-          >
-            <option value="">Choose a payment method</option>
-            <option value="credit">Credit Card</option>
-            <option value="debit">Debit Card</option>
-          </select>
-
-          <br><br>
-
-          <label for="cardName">Card Name</label>
-
-          <input
-            id="cardName"
-            name="cardName"
-            type="text"
-            required
-          >
-
-          <br><br>
-
-          <label for="cardNumber">Card Number</label>
-
-          <input
-            id="cardNumber"
-            name="cardNumber"
-            type="text"
-            inputmode="numeric"
-            maxlength="19"
-            required
-          >
-
-          <br><br>
-
-          
-          <div class="form-row">
-          <div class="form-group">
-          <label for="cardExpiryDate">Expiry Date</label>
-          <input
-          id="cardExpiryDate"
-          name="cardExpiryDate"
-          type="month"
-          required
-          >
-          </div>
-
-         <div class="form-group">
-         <label for="cvvNumber">CVV</label>
-         <input
-         id="cvvNumber"
-         name="cvvNumber"
-         type="text"
-         inputmode="numeric"
-         maxlength="4"
-        required
         >
-        </div>
-        </div>
 
+        <br><br>
 
-          <label for="billingAddress">Billing Address</label>
+        <label for="userEmailAddress">Email</label>
 
-          <input
-         id="billingAddress"
-         name="billingAddress"
-         type="text"
-         required
-         >
+        <input
+          id="userEmailAddress"
+          name="userEmailAddress"
+          type="email"
+          required
+        >
+
+        <br><br>
+
+        <label for="userPhoneNumber">Phone Number</label>
+
+        <input
+          id="userPhoneNumber"
+          name="userPhoneNumber"
+          type="tel"
+          required
+        >
+
+        <br><br>
+
+        <p id="userInfoMessage" aria-live="polite"></p>
+
+        <button type="submit">
+          Submit User Info
+        </button>
+
+      </fieldset>
+
+    </form>
+
+    <!-- =====================================================
+         CHOOSING TICKET TYPE
+         ===================================================== -->
+
+    <form id="ticketForm" method="get">
+
+      <fieldset>
+
+        <legend>Choosing Ticket Type</legend>
+
+        <label for="numOfTicketsBuy"># of Tickets</label>
+
+        <input
+          id="numOfTicketsBuy"
+          name="numOfTicketsBuy"
+          type="number"
+          min="1"
+          required
+        >
+
+        <br><br>
+
+        <label for="selectedTicketType">Type of Ticket</label>
+
+        <select
+          id="selectedTicketType"
+          name="selectedTicketType"
+          required
+        >
+          <option value="">Choose a ticket type</option>
+          <option value="general">General Admission</option>
+          <option value="premium">Premium</option>
+          <option value="vip">VIP</option>
+        </select>
+
+        <br><br>
+
+        <input id="eventId" name="eventId" type="hidden">
+
+        <p id="ticketTotal"></p>
+
+        <p id="ticketMessage" aria-live="polite"></p>
+        
+        <button type="submit">
+          Submit Ticket Selection
+        </button>
+
+      </fieldset>
+
+    </form>
+
+    <!-- =====================================================
+         PAYMENT PROCESSING
+         ===================================================== -->
+
+    <form id="paymentForm" method="get">
+
+      <fieldset>
+
+        <legend>Payment Processing</legend>
+
+        <label for="paymentMethod">Method of Payment</label>
+
+        <select
+          id="paymentMethod"
+          name="paymentMethod"
+          required
+        >
+          <option value="">Choose a payment method</option>
+          <option value="credit">Credit Card</option>
+          <option value="debit">Debit Card</option>
+        </select>
+
+        <br><br>
+
+        <label for="cardName">Card Name</label>
+
+        <input
+          id="cardName"
+          name="cardName"
+          type="text"
+          required
+        >
+
+        <br><br>
+
+        <label for="cardNumber">Card Number</label>
+
+        <input
+          id="cardNumber"
+          name="cardNumber"
+          type="text"
+          inputmode="numeric"
+          maxlength="19"
+          required
+        >
+
+        <br><br>
+
+        <section class="form-row">
+          <section class="form-group">
+            <label for="cardExpiryDate">Expiry Date</label>
+            <input
+              id="cardExpiryDate"
+              name="cardExpiryDate"
+              type="month"
+              required
+            >
+          </section>
+
+          <section class="form-group">
+            <label for="cvvNumber">CVV</label>
+            <input
+              id="cvvNumber"
+              name="cvvNumber"
+              type="text"
+              inputmode="numeric"
+              maxlength="4"
+              required
+            >
+          </section>
+        </section>
+
+        <br><br>
+
+        <label for="billingAddress">Billing Address</label>
+
+        <input
+          id="billingAddress"
+          name="billingAddress"
+          type="text"
+          required
+        >
 
         <br><br>
 
         <label for="billingAddCity">City</label>
 
+        <input
+          id="billingAddCity"
+          name="billingAddCity"
+          type="text"
+          required
+        >
+
+        <br><br>
+
+        <section class="form-row">
+          <section class="form-group">
+            <label for="billingAddState">State</label>
             <input
-            id="billingAddCity"
-            name="billingAddCity"
-            type="text"
-            required
+              id="billingAddState"
+              name="billingAddState"
+              type="text"
+              required
             >
+          </section>
 
-            <br><br>
+          <section class="form-group">
+            <label for="billingAddZip">Zip Code</label>
+            <input
+              id="billingAddZip"
+              name="billingAddZip"
+              type="text"
+              required
+            >
+          </section>
+        </section>
 
-            
-          <div class="form-row">
-          <div class="form-group">
-          <label for="billingAddState">State</label>
+        <br><br>
+
+        <label class="address-checkbox">
           <input
-          id="billingAddState"
-          name="billingAddState"
-          type="text"
-          required
-          >
-          </div>
-
-          <div class="form-group">
-          <label for="billingAddZip">Zip Code</label>
-          <input
-          id="billingAddZip"
-          name="billingAddZip"
-          type="text"
-          required
-          >
-          </div>
-          </div>
-
-          <br><br>
-
-          <label class="address-checkbox">
-          <input
-          id="mailingSameAsBilling"
-          name="mailingSameAsBilling"
-          type="checkbox"
+            id="mailingSameAsBilling"
+            name="mailingSameAsBilling"
+            type="checkbox"
           >
           <span>Mailing address same as billing address</span>
-          </label>
+        </label>
 
-            <br><br>
-          
-          <label for="userMailingAddress">Mailing Address</label>
+        <br><br>
 
-          <input
+        <label for="userMailingAddress">Mailing Address</label>
+
+        <input
           id="userMailingAddress"
           name="userMailingAddress"
           type="text"
-          >
+        >
 
-          <br><br>
+        <br><br>
 
-          <label for="userMailingAddCity">City</label>
+        <label for="userMailingAddCity">City</label>
 
-          <input
+        <input
           id="userMailingAddCity"
           name="userMailingAddCity"
           type="text"
-          >
-
-          <br><br>
-
-          
-         <div class="form-row">
-         <div class="form-group">
-         <label for="userMailingAddState">State</label>
-         <input
-         id="userMailingAddState"
-         name="userMailingAddState"
-         type="text"
-         >
-         </div>
-
-        <div class="form-group">
-        <label for="userMailingAddZip">Zip Code</label>
-        <input
-        id="userMailingAddZip"
-        name="userMailingAddZip"
-        type="text"
         >
-        </div>
-        </div>
 
+        <br><br>
 
-          <br><br>
-          
-          
+        <section class="form-row">
+          <section class="form-group">
+            <label for="userMailingAddState">State</label>
+            <input
+              id="userMailingAddState"
+              name="userMailingAddState"
+              type="text"
+            >
+          </section>
 
-          <br>
-          
-         
+          <section class="form-group">
+            <label for="userMailingAddZip">Zip Code</label>
+            <input
+              id="userMailingAddZip"
+              name="userMailingAddZip"
+              type="text"
+            >
+          </section>
+        </section>
 
-          <p id="paymentMessage" aria-live="polite"></p>
+        <br><br>
 
-          <button type="submit">
-            Submit Payment
-          </button>
+        <p id="paymentMessage" aria-live="polite"></p>
 
-        </fieldset>
+        <button type="submit">
+          Submit Payment
+        </button>
 
-      </form>
+      </fieldset>
 
-    </section>
+    </form>
 
-  </main>
+  </section>
+
+</main>
 
   <footer class="site-footer">
     <p>&copy; 2026 Backyard Live. All rights reserved.</p>

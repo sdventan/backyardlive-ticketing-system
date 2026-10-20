@@ -149,8 +149,15 @@ legend {
   color: #FFFFFF;
 }
 
+/* Two fields side by side, like Expiry Date + CVV or State + Zip Code */
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
 .form-group {
-  margin-bottom: 18px;
+  flex: 1;
+  min-width: 0;
 }
 
 label {
@@ -198,6 +205,21 @@ select:focus {
   outline: none;
   border-color: #FFFFFF;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* "Mailing address same as billing address" checkbox and its text on one line */
+.address-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.address-checkbox input {
+  width: auto;
+  margin: 0;
+  flex-shrink: 0;
 }
 
 .checkbox-row {
@@ -330,12 +352,6 @@ main > section:first-of-type p {
   font-size: calc(1.05rem + 2px);
   font-weight: 700;
 }
-/* Billing same as mailing checkbox */
-#billingSameAsMailing {
-  width: auto;
-  display: inline-block;
-  margin-right: 8px;
-}
 
 /* Homepage */
 .home { text-align: center; padding: 0 0 2rem; }
@@ -436,8 +452,13 @@ main > section:first-of-type p {
   }
 }
 
-/* Phones: smaller heading, full-width buttons */
+/* Phones: smaller heading, full-width buttons, paired fields stacked */
 @media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
   .home-intro h1 {
     font-size: 3rem;
   }
@@ -554,7 +575,7 @@ main p.card-label {
   --card-accent: #CD1117;
 }
 
-.event-new-year {
+.event-newyear {
   --card-accent: #D88439;
 }
 
@@ -613,8 +634,9 @@ main p.card-label {
   padding: 0;
 }
 
-/* If a show name and its date don't fit on one line, the date moves below it */
-.artist-shows li {
+/* Each show row is a link to checkout.
+   If a show name and its date don't fit on one line, the date moves below it. */
+.artist-show-link {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -622,6 +644,22 @@ main p.card-label {
   column-gap: 1rem;
   padding: 0.4rem 0;
   font-size: 0.95rem;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* The show name and date light up in that event's accent color */
+.artist-show-link:hover,
+.artist-show-link:focus-visible,
+.artist-show-link:hover time,
+.artist-show-link:focus-visible time {
+  color: var(--card-accent);
+}
+
+.artist-show-link:focus-visible {
+  outline: 1px solid var(--card-accent);
+  outline-offset: 2px;
 }
 
 .artist-shows span {
@@ -638,6 +676,12 @@ main p.card-label {
   margin-left: auto;
   font-size: 0.85rem;
   white-space: nowrap;
+}
+
+/* Artist cards picked in the filter stay lit up */
+.selected-artist {
+  border-color: var(--card-accent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--card-accent) 55%, transparent);
 }
 
 /* Supporting artists: names only, centered in the card */
@@ -687,42 +731,74 @@ main p.card-label {
     columns: 1;
   }
 }
-.address-checkbox {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
+
+/* Checkout: the event the customer picked, shown above the forms */
+/* Same width as the forms below, with the full poster on top like the event cards */
+.event-summary {
+  max-width: 640px;
+  margin: 2rem auto;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
 }
 
-.address-checkbox input[type="checkbox"] {
-    width: auto;
-    height: auto;
-    margin: 0;
-    flex-shrink: 0;
+.event-summary img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
 }
 
-.address-checkbox span {
-    display: inline;
+.event-summary-body {
+  padding: 1.25rem 1.5rem;
 }
 
-.form-row {
-    display: flex;
-    gap: 20px;
-    width: 100%;
+/* "Your event" label at the top doesn't need the divider line */
+main .event-summary-body p.card-label:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
 }
 
-.form-group {
-    flex: 1;
-    min-width: 0;
+.event-summary h2 {
+  margin: 0;
+  color: var(--card-accent, #FFFFFF);
 }
 
-.form-group input {
-    width: 100%;
-    box-sizing: border-box;
+.event-summary time {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
 }
 
-@media (max-width: 480px) {
-    .form-row {
-        flex-direction: column;
-    }
+main p.event-pricing {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+}
+
+.change-event {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #FFFFFF;
+}
+
+.forms-heading {
+  text-align: center;
+}
+
+/* Shown instead of the forms when no event was picked */
+.no-event {
+  max-width: 640px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.no-event .button {
+  margin-top: 1rem;
 }
