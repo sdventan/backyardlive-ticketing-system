@@ -1,21 +1,61 @@
-# Concert Ticketing System
+# Backyard Live Concert Ticketing System
+
+**Live site:** https://main.d98owfusrr0p3.amplifyapp.com
 
 ## I. Business Scenario
 
 Currently, the concert venue "The Backyard Live" only accepts walk-in tickets for customers. Now that the venue is gaining more traction, people are requesting to reserve slots online ahead of time. Right now, the only way to guarantee entry to the show is to physically show up and buy a ticket at the door, on a first-come, first-served basis, with no way to know if the show is sold out or not.
 
-This project designs and builds a web-based ticketing system that lets customers browse upcoming events, check real-time ticket availability, purchase tickets online with secure payment processing, and receive a digital ticket by email.
+This project designs and builds a web-based ticketing system that lets customers browse upcoming events, check ticket availability, buy tickets online, and get a confirmation number they can use to check their order later.
 
 ## II. Project Purpose
 
 The goal of this system is to replace the venue's manual walk-in ticketing process with an online platform that:
 
-- Displays upcoming events and real-time ticket availability
-- Allows customers to securely check out and pay for tickets online
-- Automatically records transactions and updates ticket inventory
-- Generates and delivers a digital ticket to the customer after a successful purchase
+- Displays upcoming events, their lineups, and ticket prices
+- Lets customers check out online in three steps: user info, ticket type, and payment
+- Checks every order against the venue's business rules on the server before accepting it
+- Saves each confirmed order and gives the customer a confirmation number to look it up later
 
-## III. Project Documents
+## III. How It Works
+
+```
+Browser (AWS Amplify)  →  Amazon API Gateway (HTTP API)  →  AWS Lambda  →  Amazon DynamoDB
+index / events /          POST /api/orders                  lambda/index.js   MIS3371-TicketOrders
+artists / primary.html    GET  /api/orders/{transactionId}  + backend.js      (one item per order)
+```
+
+1. The customer picks a show on **Upcoming Events** or an artist's page, which opens the checkout (`primary.html?eventId=evt-christmas`).
+2. Each field is checked as the customer types: green when valid, amber while incomplete, red when invalid.
+3. On **Submit Payment**, `app.js` sends the order (event, ticket type, quantity, name, email, phone) to `POST /api/orders`. **Card details are checked in the browser only and are never sent or saved.**
+4. Lambda checks the customer details and runs the business rules in `backend/backend.js`. If the order passes, it saves it to DynamoDB and returns a confirmation number such as `ORD-0a8d30ef-…`.
+5. The page shows **Order Confirmed!** with that number. **View Status** looks the order up with `GET /api/orders/{transactionId}`.
+
+### Business Rules
+
+| Rule | Details |
+|---|---|
+| Event must be on sale | No tickets for events that already happened or are sold out. |
+| Ticket quantity | 1 to 10 tickets per order, whole numbers only, and never more than what is left. Each event has 100 General, 50 Premium, and 20 VIP tickets. |
+| Pricing | General ₱200, Premium ₱500, VIP ₱1,000. Headliner shows (3 or more main artists, such as Valentine's Day) cost 20% more: ₱240 / ₱600 / ₱1,200. |
+
+The browser and the server both enforce these rules, so an order that skips the website is still checked.
+
+### Events
+
+| Event | Date | Pricing |
+|---|---|---|
+| Halloween | Oct 30, 2026 | Standard (now past, so it can't be bought) |
+| Thanksgiving | Nov 28, 2026 | Standard |
+| Christmas | Dec 24, 2026 | Standard |
+| New Year | Dec 30, 2026 | Standard |
+| Valentine's Day | Feb 14, 2027 | Headliner (+20%) |
+
+### Test Data
+
+Use test cards only, for example **4242 4242 4242 4242** or **5555 5555 5555 4444**, with any future expiry (such as `12/30`) and any 3-digit CVV (such as `123`). Card numbers must pass the Luhn checksum, so made-up numbers are rejected.
+
+## IV. Project Documents
 
 ### Project Foundation
 
@@ -38,30 +78,34 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 
 | Document | Description |
 |---|---|
-| [Workflow Diagram](docs/03-system-design/workflow.docx) | Step-by-step flow of the purchase across the four forms, with decision points and failure paths. |
+| [Workflow Diagram](docs/03-system-design/workflow.docx) | Step-by-step flow of the purchase across the forms, with decision points and failure paths. |
 | [State Model](docs/03-system-design/state-model.docx) | The states an order moves through and what triggers each change. |
 | [Data Dictionary](docs/03-system-design/data-dictionary.docx) | Every data field with its meaning, type, source, rules, and an example. |
 | [Architecture](docs/03-system-design/architecture.docx) | How the system splits into presentation, application, and data tiers. |
 | [Responsibility Notes](docs/03-system-design/responsibility-notes.docx) | What each tier (presentation, application, data) owns and does, and what it must not do. |
 | [Exception Paths](docs/03-system-design/exception-paths.docx) | The 11 known failure points (E1–E11), which ones end the transaction, and how the system recovers from each. |
 
-### Testing
+### Testing and Team
 
 | Document | Description |
 |---|---|
 | [Week 8 Backend Testing](docs/week8-backend-testing.md) | How to run the backend tests, the business rules they check, and expected vs. actual results for all 13 test cases. |
+| [Team Contribution Tracker](<MIS 3371 Team Contribution Tracker (Group 9).xlsx>) | Each member's contributions to the project. |
 
-## IV. Repository Structure
+## V. Repository Structure
 
 ```
 ├── README.md
-├── index.html              # Homepage: banner, description, and links to events and artists
-├── events.html             # Upcoming events grid
-├── artists.html            # Performing artists grid
-├── primary.html            # Working copy of the ticket forms: all new changes go here
+├── MIS 3371 Team Contribution Tracker (Group 9).xlsx
+├── index.html              # Homepage: logo, image marquee, description, links to events and artists
+├── events.html             # Upcoming events grid; each card opens checkout for that show
+├── artists.html            # Performing artists grid; each show date links to checkout
+├── primary.html            # Three-step checkout, order confirmation, and View Status
 ├── backend/
-│   ├── backend.js          # Business rules for ticket orders
-│   └── test-backend.js     # Backend tests: valid, invalid, and boundary cases
+│   ├── backend.js          # Business rules (used by the Lambda function)
+│   └── test-backend.js     # 13 backend tests: valid, invalid, and boundary cases
+├── lambda/
+│   └── index.js            # AWS Lambda handler: validates, saves, and looks up orders
 ├── docs/
 │   ├── 01-project-foundation/
 │   ├── 02-project-requirements/
@@ -72,50 +116,56 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
     ├── 02_css/
     │   └── styles.css      # Shared stylesheet for all pages
     ├── 03_js/
-    │   └── app.js          # Client-side form logic
+    │   └── app.js          # Front-end logic, live field checks, and the API calls
     └── 04_images/
-        ├── event-images/   # Event banner images
-        ├── app-background.jpg
-        └── backyard_live_logo.png
+        ├── artist-images/  # Artist photos
+        ├── event-images/   # Event posters
+        ├── backyard_live_*_banner.png   # Page banners
+        ├── backyard_live_seatmap_*.png  # Seat maps (standard and headliner)
+        ├── backyard_live_logo.png
+        └── app-background.jpg
 ```
 
-## V. Development Progress
+## VI. Development Progress
 
 | File | Stage | Progress Made |
 |---|---|---|
-| [index.html](index.html) | Homepage | Logo banner, a short description of Backyard Live, and buttons to Upcoming Events and Performing Artists. |
-| [events.html](events.html) | Upcoming events | Grid of event cards with a poster, date and time, event name, and performers. Event details are placeholders for now. |
-| [artists.html](artists.html) | Performing artists | Grid of artist cards with when and in which event each artist performs. Artist details are placeholders for now. |
-| [primary.html](primary.html) | Ticket checkout (working file) | Opens with the event picked on the events or artists page (for example `primary.html?eventId=evt-halloween`) and shows its poster, date, lineup, and pricing tier above the User Info, Ticket Type, and Payment forms. Without a valid, upcoming, available event, it shows "Please choose an event first" instead of the forms. All new changes start here. |
+| [index.html](index.html) | Homepage | Backyard Live logo, a looping marquee of event posters, a short description, and buttons to Upcoming Events and Performing Artists. |
+| [events.html](events.html) | Upcoming events | Banner (clickable back to the homepage) and a grid of the 5 events with poster, date, and lineup. Each card opens checkout for that show and glows in the event's accent color on hover. |
+| [artists.html](artists.html) | Performing artists | Banner and a grid of the 4 main artists with photos. Each artist lists the shows they play, and each show links straight to checkout. |
+| [primary.html](primary.html) | Checkout | Three steps shown one at a time: **User Info** (name, email, phone with a country code picker), **Ticket Type** (quantity, type with prices, live total, and the seat map), and **Payment** (card, MM/YY expiry, CVV, billing address, and an optional separate mailing address). The chosen event's poster and details stay beside the forms. After payment it shows **Order Confirmed!** with the confirmation number and a **View Status** lookup. Past, sold-out, or missing events show a message instead of the forms. |
 | [sep14_session1_practice.html](src/01_html/sep14_session1_practice.html) | Semantic HTML basics | Built the page skeleton with `header`, `main`, `section`, and `footer`. Added the page title and a written description of the ticket purchase process. No forms or styling yet. |
 | [sep16_session2_practice.html](src/01_html/sep16_session2_practice.html) | Forms and native constraints | Added the four ticket purchase forms: Choose Event, User Info, Choosing Ticket Type, and Payment Processing. Each form uses a `fieldset`, `legend`, labels tied to inputs, dropdowns, `required` fields, and its own submit button. Still unstyled. |
-| [sep21_session1_practice.html](src/01_html/sep21_session1_practice.html) | Styling and data dictionary alignment | Linked the external `styles.css` and Google Fonts. Added the logo header, the looping event image banner, and a visually hidden `h1` for screen readers. Renamed form fields to match the data dictionary and corrected input types (`tel` for phone, `month` for card expiry, numeric text inputs with length limits for card number and CVV). |
-| [sep27_milestone1.2.html](src/01_html/sep27_milestone1.2.html) | Milestone 1.2 submission | Final static client-side interface: complete HTML structure plus external CSS, with responsive behavior and the fluid font sizing. JavaScript is not part of this milestone. |
+| [sep21_session1_practice.html](src/01_html/sep21_session1_practice.html) | Styling and data dictionary alignment | Linked the external `styles.css` and Google Fonts. Added the logo header, the looping event image banner, and a visually hidden `h1` for screen readers. Renamed form fields to match the data dictionary and corrected input types. |
+| [sep27_milestone1.2.html](src/01_html/sep27_milestone1.2.html) | Milestone 1.2 submission | Final static client-side interface: complete HTML structure plus external CSS, with responsive behavior and fluid font sizing. JavaScript is not part of this milestone. |
 | [oct5_session1_practice.html](src/01_html/oct5_session1_practice.html) | JavaScript validation | Linked `app.js`. Added mailing address fields, split billing address into street, city, state, and ZIP, added a "billing same as mailing" checkbox, and an on-page message under the ticket form. |
-| [oct18_milestone2.html](src/01_html/oct18_milestone2.html) | Milestone 2 submission | Client-side system with JavaScript checks on the user info, ticket, and payment forms. Name, email, and phone (any country, 7–15 digits); ticket quantity and stock; card number (13–19 digits), expiry date not in the past, CVV (3–4 digits), and postal codes (any country, 3–10 characters). Each form shows its result in a message under the fields. |
-| [app.js](src/03_js/app.js) | Client-side logic | Checks ticket availability on submit (ticket type chosen, whole-number quantity, per-order max of 10, sold-out and remaining-inventory checks). Checks user info (name, email, and a 7–15 digit phone number from any country) and payment info (card number, expiry date, CVV, and 3–10 character postal codes from any country). Copies the mailing address into the billing fields when the checkbox is ticked. Holds the data for all 5 events, builds the event and artist cards, reads the chosen event from the checkout link, shows that event's prices (20% higher for 3+ main artists) with a running total, and tracks ticket stock per event. |
-| [styles.css](src/02_css/styles.css) | Shared stylesheet | Dark textured background with a black-and-white theme matching the logo banner. One card per form, white buttons, and a white focus ring on fields. Bebas Neue headings and Courier Prime text. Looping marquee animation with reduced-motion support, fluid base font size, and a mobile layout for narrow screens. |
-| [backend.js](backend/backend.js) | Week 8 local backend | Three business rules: no tickets for past or sold-out events; 1–10 tickets per order and no more than what is left; 20% higher prices for events with 3 or more main artists. `processTicketOrder` receives one order and checks the input before applying the rules. Not connected to the website yet. |
-| [test-backend.js](backend/test-backend.js) | Week 8 backend tests | 13 tests: 2 valid, 6 invalid, and 5 boundary cases. Run with `node backend/test-backend.js`. |
+| [oct18_milestone2.html](src/01_html/oct18_milestone2.html) | Milestone 2 submission | Client-side system with JavaScript checks on the user info, ticket, and payment forms. Each form shows its result in a message under the fields. |
+| [app.js](src/03_js/app.js) | Front-end logic | Holds the 5 events, builds the event and artist cards, and reads the chosen event from the checkout link. Runs the checkout steps, live prices and totals (20% higher for headliner shows), and ticket limits. Checks every field as the customer types, including a Luhn check for card numbers and an automatic slash in the expiry date. Sends the order to the API and shows the confirmation number. The API Gateway Invoke URL is set at the top of the file (`API_BASE_URL`). |
+| [styles.css](src/02_css/styles.css) | Shared stylesheet | Dark textured background with a black-and-white theme and blood-red accents. Bebas Neue headings and Courier Prime text. Two-column checkout with a sticky event card, field states (green, amber, red), custom dropdown arrows, the confirmation panel, and a one-column layout for tablets and phones. |
+| [backend.js](backend/backend.js) | Business rules | Three rules: no tickets for past or sold-out events; 1–10 tickets per order and no more than what is left; 20% higher prices for events with 3 or more main artists. `processTicketOrder` runs them in order and stops at the first one that fails. Now runs inside the Lambda function. |
+| [test-backend.js](backend/test-backend.js) | Backend tests | 13 tests: 2 valid, 6 invalid, and 5 boundary cases. Run with `node backend/test-backend.js`. |
+| [index.js](lambda/index.js) | AWS Lambda handler | `POST /api/orders`: checks the customer details, runs `backend.js` against the server's own copy of the events, and saves the order to DynamoDB with a unique `ORD-` confirmation number. `GET /api/orders/{transactionId}`: returns the saved order, or "No order was found with that confirmation number." |
 
-## VI. Ongoing Development Progress
+## VII. Deployment (Week 11)
 
-Milestone 2 focuses on improving the Backyard Live Concert Ticketing System by adding JavaScript validation, updating the ticket purchase forms, and improving the overall user experience.
+| Service | Setup |
+|---|---|
+| **AWS Amplify** | Hosts the front end. Deployed manually from a zip with `index.html` at the top level next to the `src` folder. |
+| **Amazon API Gateway** | HTTP API with `POST /api/orders` and `GET /api/orders/{transactionId}`, `$default` stage with automatic deployment. CORS allows the Amplify site, `GET` and `POST`, and the `content-type` header. |
+| **AWS Lambda** | `MIS3371-BackyardLiveTicketSystem`, Node.js, handler `index.handler`, role `LabRole`. Files: `index.js` and `backend/backend.js`. Environment variable `TABLE_NAME = MIS3371-TicketOrders`. |
+| **Amazon DynamoDB** | Table `MIS3371-TicketOrders`, partition key `transactionId` (String). Each item stores the event, ticket type, quantity, price tier, unit price, total, customer name, email, phone, status, and time submitted. No card details. |
 
-### Features Added or Updated
+### Redeploying the front end
 
-- **Event Selection:** Updated the event form so customers select an artist before choosing an available date.
-- **Ticket Availability:** Added JavaScript checks for ticket quantity, ticket type, the maximum of 10 tickets per purchase, and available inventory.
-- **Payment Validation:** Added JavaScript checks for card number format, expiration date, and CVV.
-- **Billing and Mailing Addresses:** Added separate address fields and a checkbox that allows customers to use the same address for both.
-- **Postal Code Validation:** Added a rule requiring postal codes to contain 3–10 characters using letters, numbers, spaces, or hyphens.
-- **Website Design:** Continued improving the layout and event imagery to make the website easier to navigate.
+Run this from the project folder, then upload the zip in Amplify under **Deploy updates**:
 
-### Current Project Status
+```bash
+zip -r ~/Desktop/backyard-live-site.zip index.html events.html artists.html primary.html src -x "*.DS_Store" -x "src/01_html/*"
+```
 
-The project currently uses HTML for the page structure, CSS for styling, and JavaScript for client-side validation and ticket availability checks. Ticket inventory values are currently placeholders. Payment validation checks the format of the information entered but does not process actual payments. The team is continuing to test the forms and integrate the Milestone 2 updates into the shared project.
+Zip the files themselves, not the project folder, or every path ends up one folder too deep and the styles won't load.
 
-## VII. Team Members
+## VIII. Team Members
 
 | Name | Role |
 |--------------------|-----------------------------|
