@@ -1,4 +1,19 @@
 // ============================================================================
+// API Gateway Invoke URL
+// Paste the Invoke URL from API Gateway > your HTTP API > Stages > $default.
+// Keep the quotes and leave off the "/" at the end, for example:
+//   const API_BASE_URL = "https://abc123xyz.execute-api.us-east-1.amazonaws.com";
+// ============================================================================
+
+const API_BASE_URL = "PASTE_YOUR_INVOKE_URL_HERE";
+
+// True once a real URL has been pasted above
+function apiIsConnected() {
+  return API_BASE_URL.startsWith("https://");
+}
+
+
+// ============================================================================
 // Events & Artists Data with Ticket Stock
 // ============================================================================
 
@@ -809,7 +824,7 @@ function sendBackToStep(step, messageEl, message) {
   showFormMessage(messageEl, message, false);
 }
 
-function handlePaymentSubmit(event) {
+async function handlePaymentSubmit(event) {
   event.preventDefault();
 
   // The earlier forms have to be accepted first (skipped on older pages without them)
@@ -861,26 +876,151 @@ function handlePaymentSubmit(event) {
     return;
   }
 
-  // Deduct tickets from stock
+  if (!apiIsConnected()) {
+    showFormMessage(paymentMessage, "The order system isn't connected yet. Paste the API Invoke URL at the top of app.js.", false);
+    return;
+  }
+
+  // Only the order and contact details go to the server. Card details never leave the page.
+  const country = document.querySelector("#userPhoneCountry");
+  const order = {
+    eventId: liveEvent.id,
+    ticketType: orderData.ticketType,
+    quantity: orderData.quantity,
+    customerName: document.querySelector("#userName").value.trim(),
+    customerEmail: document.querySelector("#userEmailAddress").value.trim(),
+    customerPhone: `${country ? country.value : ""} ${document.querySelector("#userPhoneNumber").value.trim()}`.trim()
+  };
+
+  // Stop double clicks from saving the order twice
+  const submitButton = paymentForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  showFormMessage(paymentMessage, "Saving your order...", true);
+
+  let saved;
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order)
+    });
+    saved = await response.json();
+  } catch (error) {
+    // Network down, wrong URL, or CORS not set up in API Gateway
+    submitButton.disabled = false;
+    showFormMessage(paymentMessage, "We couldn't reach the order system. Please check your connection and try again.", false);
+    return;
+  }
+
+  submitButton.disabled = false;
+
+  // Only show a confirmation number the server says it actually saved
+  if (!saved.success || !saved.persisted || !saved.transactionId) {
+    showFormMessage(paymentMessage, saved.message || "Your order could not be saved. Please try again.", false);
+    return;
+  }
+
+  // Keep this browser's ticket counts in step with the sale
   liveEvent.stock[orderData.ticketType] -= orderData.quantity;
   saveEvents(allEvents);
 
-  // Save confirmation record with Order ID
-  const orderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
-  const confirmedOrder = {
-    orderId: orderId,
+  localStorage.setItem("backyard_confirmed_order", JSON.stringify({
+    transactionId: saved.transactionId,
     eventName: liveEvent.name,
     ticketType: orderData.ticketType,
     quantity: orderData.quantity,
-    total: calculateTotal(liveEvent, orderData.ticketType, orderData.quantity).total
-  };
-  localStorage.setItem("backyard_confirmed_order", JSON.stringify(confirmedOrder));
+    total: saved.total
+  }));
 
-  showFormMessage(paymentMessage, `Payment successful! Order ID: ${orderId}. Your tickets have been reserved.`, true);
+  clearFormMessage(paymentMessage);
+  showConfirmation(saved.transactionId, liveEvent.name, saved.total);
 }
 
 if (paymentForm) {
   paymentForm.addEventListener("submit", handlePaymentSubmit);
+}
+
+
+// ============================================================================
+// Order Confirmation & View Status (GET from the API)
+// ============================================================================
+
+const confirmationPanel = document.querySelector("#confirmationPanel");
+const statusLookupForm = document.querySelector("#statusLookupForm");
+const statusTransactionId = document.querySelector("#statusTransactionId");
+const statusMessage = document.querySelector("#statusMessage");
+const statusResult = document.querySelector("#statusResult");
+
+const TICKET_TYPE_NAMES = { general: "General Admission", premium: "Premium", vip: "VIP" };
+
+function formatPeso(amount) {
+  return `₱${Number(amount).toLocaleString("en-PH")}`;
+}
+
+// Swaps the payment form for the confirmation number
+function showConfirmation(transactionId, eventName, total) {
+  if (!confirmationPanel) return;
+
+  document.querySelector("#confirmationNumber").textContent = transactionId;
+  document.querySelector("#confirmationDetails").textContent = `${eventName}, total paid ${formatPeso(total)}.`;
+
+  paymentForm.hidden = true;
+  confirmationPanel.hidden = false;
+
+  // Ready to check the status with one click
+  statusTransactionId.value = transactionId;
+  statusResult.hidden = true;
+  clearFormMessage(statusMessage);
+
+  confirmationPanel.scrollIntoView({ block: "start" });
+}
+
+async function handleStatusLookup(event) {
+  event.preventDefault();
+
+  const transactionId = statusTransactionId.value.trim();
+  statusResult.hidden = true;
+
+  if (!transactionId) {
+    showFormMessage(statusMessage, "Please enter your confirmation number.", false);
+    return;
+  }
+
+  if (!apiIsConnected()) {
+    showFormMessage(statusMessage, "The order system isn't connected yet. Paste the API Invoke URL at the top of app.js.", false);
+    return;
+  }
+
+  showFormMessage(statusMessage, "Looking up your order...", true);
+
+  let result;
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/orders/${encodeURIComponent(transactionId)}`);
+    result = await response.json();
+  } catch (error) {
+    showFormMessage(statusMessage, "We couldn't reach the order system. Please check your connection and try again.", false);
+    return;
+  }
+
+  // 404 and other errors show the server's message; nothing is made up
+  if (!result.success || !result.transaction) {
+    showFormMessage(statusMessage, result.message || "We couldn't find that order.", false);
+    return;
+  }
+
+  const order = result.transaction;
+  document.querySelector("#statusValue").textContent = order.status;
+  document.querySelector("#statusEvent").textContent = order.eventName;
+  document.querySelector("#statusTickets").textContent = `${order.quantity} × ${TICKET_TYPE_NAMES[order.ticketType] || order.ticketType}`;
+  document.querySelector("#statusTotal").textContent = formatPeso(order.total);
+  document.querySelector("#statusSubmitted").textContent = new Date(order.submittedAt).toLocaleString();
+
+  clearFormMessage(statusMessage);
+  statusResult.hidden = false;
+}
+
+if (statusLookupForm) {
+  statusLookupForm.addEventListener("submit", handleStatusLookup);
 }
 
 // Expiry date types like on the card: digits only, with the "/" added automatically (0730 -> 07/30)
