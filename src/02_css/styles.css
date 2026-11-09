@@ -972,3 +972,61 @@ main p.form-message {
     max-height: none;
   }
 }
+
+/* Live field checks: a short status line under each field, plus a colored border.
+   Green = complete, amber = incomplete, red = invalid. */
+main p.field-message {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.field-message:empty {
+  display: none;
+}
+
+.field-message.is-valid {
+  color: #7ED99A;
+}
+
+.field-message.is-incomplete {
+  color: #F2C94C;
+}
+
+.field-message.is-invalid {
+  color: #FF5C5C;
+}
+
+input.is-valid,
+select.is-valid {
+  border-color: #7ED99A;
+}
+
+input.is-incomplete,
+select.is-incomplete {
+  border-color: #F2C94C;
+}
+
+input.is-invalid,
+select.is-invalid {
+  border-color: #FF5C5C;
+}
+
+/* Checkout forms: even spacing from margins instead of the <br> line breaks,
+   so a field's status line doesn't push the next field far away */
+.checkout-forms form br {
+  display: none;
+}
+
+.checkout-forms form label {
+  margin-top: 1.5rem;
+}
+
+.checkout-forms form legend + label {
+  margin-top: 0.75rem;
+}
+
+/* Keeps the checkbox's own spacing (equal above and below) */
+.checkout-forms form label.address-checkbox {
+  margin-top: 2rem;
+}
