@@ -562,6 +562,7 @@ function updateTicketTotal() {
 
   const pricing = calculateTotal(storedEvent, ticketType, quantity);
   ticketTotal.textContent = `Total: ₱${pricing.total.toLocaleString("en-US")}`;
+  showFormMessage(ticketMessage, `✓ ${quantity} ticket(s) available.`, true);
 }
 
 if (ticketForm) {
@@ -651,6 +652,9 @@ function syncMailingWithBilling() {
     if (same) {
       field.value = billingFields[i].value;
     }
+    if (document.querySelector("#checkoutForms")) {
+      clearFieldStatus(field);
+    }
   });
 }
 
@@ -709,6 +713,13 @@ function checkUserInfo(name, email, phone, countryCode = "") {
 
 function handleUserInfoSubmit(event) {
   event.preventDefault();
+
+  // Same checks as the live ones; marks every field that still needs fixing
+  if (document.querySelector("#checkoutForms") && !checkFormFields(userInfoForm)) {
+    showFormMessage(userInfoMessage, "Please fix the fields marked in red.", false);
+    userInfoAccepted = false;
+    return;
+  }
   // The country code dropdown sits beside the number (older pages don't have it)
   const countryCode = document.querySelector("#userPhoneCountry");
   const phoneNumber = document.querySelector("#userPhoneNumber").value;
@@ -812,6 +823,12 @@ function handlePaymentSubmit(event) {
     return;
   }
 
+  // Same checks as the live ones; marks every field that still needs fixing
+  if (document.querySelector("#checkoutForms") && !checkFormFields(paymentForm)) {
+    showFormMessage(paymentMessage, "Please fix the fields marked in red.", false);
+    return;
+  }
+
   // Validate payment fields
   const result = checkPayment({
     cardName: document.querySelector("#cardName").value,
@@ -878,6 +895,261 @@ if (cardExpiryInput && cardExpiryInput.type === "text") {
 
 
 // ============================================================================
+// Live Field Checks (User Info + Payment)
+// - Each field says if it's incomplete, invalid, or complete as the customer types
+// - Submit uses the same checks, so the two never disagree
+// ============================================================================
+
+function fieldResult(state, message) {
+  return { state: state, message: message };
+}
+
+// Letters from any language, plus spaces, periods, hyphens, and apostrophes
+function checkNameField(value) {
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "Please enter a name.");
+  if (!/^[\p{L} .'-]+$/u.test(text)) return fieldResult("invalid", "Letters only, please.");
+  if (text.replace(/[^\p{L}]/gu, "").length < 2) return fieldResult("incomplete", "Please enter the full name.");
+  return fieldResult("valid", "Looks good.");
+}
+
+function checkEmailField(value) {
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "Please enter your email.");
+  if (/\s/.test(text) || (text.match(/@/g) || []).length > 1) return fieldResult("invalid", "No spaces, and only one @.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) return fieldResult("incomplete", "Keep going: like name@example.com.");
+  return fieldResult("valid", "Looks good.");
+}
+
+// Any country: the number is 6-14 digits, and code + number is at most 15 digits
+function checkPhoneField(value) {
+  const country = document.querySelector("#userPhoneCountry");
+  const codeDigits = country ? country.value.replace(/\D/g, "") : "";
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "Please enter your phone number.");
+  if (/[^\d\s\-()]/.test(text)) return fieldResult("invalid", "Numbers only, please.");
+
+  const digits = text.replace(/\D/g, "");
+  if (digits.length < 6) return fieldResult("incomplete", `Keep going: ${digits.length} of at least 6 digits.`);
+  if (digits.length > 14 || codeDigits.length + digits.length > 15) return fieldResult("invalid", "Too many digits.");
+  return fieldResult("valid", "Looks good.");
+}
+
+function checkPaymentMethodField(value) {
+  if (value === "") return fieldResult("empty", "Please choose a payment method.");
+  return fieldResult("valid", "Looks good.");
+}
+
+function checkCardNumberField(value) {
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "Please enter the card number.");
+  if (/[^\d\s-]/.test(text)) return fieldResult("invalid", "Numbers only, please.");
+
+  const digits = text.replace(/\D/g, "");
+  if (digits.length < 13) return fieldResult("incomplete", `Keep going: ${digits.length} of 13–19 digits.`);
+  if (digits.length > 19) return fieldResult("invalid", "At most 19 digits.");
+  if (!passesLuhnCheck(digits)) return fieldResult("invalid", "Not a valid card number.");
+  return fieldResult("valid", "Looks good.");
+}
+
+// The checksum every real card number passes (the Luhn check): double every second
+// digit from the right, subtract 9 from anything over 9, and the sum must end in 0
+function passesLuhnCheck(digits) {
+  let sum = 0;
+
+  [...digits].reverse().forEach((digit, i) => {
+    let n = Number(digit);
+    if (i % 2 === 1) {
+      n *= 2;
+      if (n > 9) n -= 9;
+    }
+    sum += n;
+  });
+
+  return sum % 10 === 0;
+}
+
+// MM/YY like on the card; a card works until the end of its expiry month
+function checkExpiryField(value, today = new Date()) {
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "Please enter the expiry date.");
+  if (!/^\d{0,2}\/?\d{0,2}$/.test(text)) return fieldResult("invalid", "Use MM/YY, like 07/30.");
+
+  const month = text.match(/^(\d{2})/);
+  if (month && (Number(month[1]) < 1 || Number(month[1]) > 12)) return fieldResult("invalid", "Month must be 01–12.");
+  if (!/^\d{2}\/\d{2}$/.test(text)) return fieldResult("incomplete", "Keep going: MM/YY.");
+
+  const [mm, yy] = text.split("/").map(Number);
+  const expiryMonths = (2000 + yy) * 12 + mm;
+  const currentMonths = today.getFullYear() * 12 + (today.getMonth() + 1);
+  if (expiryMonths < currentMonths) return fieldResult("invalid", "This card has expired.");
+  return fieldResult("valid", "Looks good.");
+}
+
+function checkCvvField(value) {
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "Please enter the CVV.");
+  if (/\D/.test(text)) return fieldResult("invalid", "Numbers only, please.");
+  if (text.length < 3) return fieldResult("incomplete", "Keep going: 3 or 4 digits.");
+  return fieldResult("valid", "Looks good.");
+}
+
+function checkStreetField(value) {
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "Please enter the address.");
+  if (text.length < 3) return fieldResult("incomplete", "Please enter the full address.");
+  return fieldResult("valid", "Looks good.");
+}
+
+// City and state/province: letters only (spaces, periods, hyphens, and apostrophes are fine)
+function checkPlaceField(value) {
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "This field is required.");
+  if (!/^[\p{L} .'-]+$/u.test(text)) return fieldResult("invalid", "Letters only, please.");
+  if (text.replace(/[^\p{L}]/gu, "").length < 2) return fieldResult("incomplete", "Keep going.");
+  return fieldResult("valid", "Looks good.");
+}
+
+// ZIP code: numbers only, 3 to 10 digits
+function checkPostalField(value) {
+  const text = value.trim();
+  if (text === "") return fieldResult("empty", "Please enter the ZIP code.");
+  if (/\D/.test(text)) return fieldResult("invalid", "Numbers only, please.");
+  if (text.length < 3) return fieldResult("incomplete", "Keep going: 3–10 digits.");
+  if (text.length > 10) return fieldResult("invalid", "At most 10 digits.");
+  return fieldResult("valid", "Looks good.");
+}
+
+// Which check each field uses
+const fieldChecks = {
+  userName: checkNameField,
+  userEmailAddress: checkEmailField,
+  userPhoneNumber: checkPhoneField,
+  paymentMethod: checkPaymentMethodField,
+  cardName: checkNameField,
+  cardNumber: checkCardNumberField,
+  cardExpiryDate: checkExpiryField,
+  cvvNumber: checkCvvField,
+  billingAddress: checkStreetField,
+  billingAddCity: checkPlaceField,
+  billingAddState: checkPlaceField,
+  billingAddZip: checkPostalField,
+  userMailingAddress: checkStreetField,
+  userMailingAddCity: checkPlaceField,
+  userMailingAddState: checkPlaceField,
+  userMailingAddZip: checkPostalField
+};
+
+const mailingFieldIds = ["userMailingAddress", "userMailingAddCity", "userMailingAddState", "userMailingAddZip"];
+
+// The mailing address is optional, but once any part of it is filled in, all of it is needed
+function isFieldRequired(field) {
+  if (!mailingFieldIds.includes(field.id)) return true;
+  return mailingFieldIds.some((id) => document.getElementById(id).value.trim() !== "");
+}
+
+// The status line under a field (created the first time it's needed)
+function fieldStatusLine(field) {
+  const anchor = field.closest(".phone-row") || field;
+  let line = anchor.nextElementSibling;
+
+  if (!line || !line.classList.contains("field-message")) {
+    line = document.createElement("p");
+    line.className = "field-message";
+    line.id = `${field.id}Status`;
+    line.setAttribute("aria-live", "polite");
+    anchor.after(line);
+    field.setAttribute("aria-describedby", line.id);
+  }
+  return line;
+}
+
+function clearFieldStatus(field) {
+  const line = fieldStatusLine(field);
+  line.textContent = "";
+  line.className = "field-message";
+  field.classList.remove("is-valid", "is-invalid", "is-incomplete");
+  field.removeAttribute("aria-invalid");
+}
+
+// "finished" is true when the customer leaves the field or presses Submit:
+// then an unfinished or empty required field shows as an error instead of a hint
+function showFieldStatus(field, finished) {
+  const check = fieldChecks[field.id];
+  if (!check || field.disabled) {
+    clearFieldStatus(field);
+    return true;
+  }
+
+  const { state, message } = check(field.value);
+  let shown = state;
+
+  if (state === "empty") {
+    if (!finished || !isFieldRequired(field)) {
+      clearFieldStatus(field);
+      return !isFieldRequired(field);
+    }
+    shown = "invalid";
+  } else if (state === "incomplete" && finished) {
+    shown = "invalid";
+  }
+
+  // A hint like "Keep going: ..." reads as "Not finished: ..." once they've moved on
+  const text = state === "incomplete" && finished ? message.replace(/^Keep going:/, "Not finished:") : message;
+
+  const line = fieldStatusLine(field);
+  line.textContent = shown === "valid" ? `✓ ${text}` : text;
+  line.className = `field-message is-${shown}`;
+
+  field.classList.remove("is-valid", "is-invalid", "is-incomplete");
+  field.classList.add(`is-${shown}`);
+  field.toggleAttribute("aria-invalid", shown === "invalid");
+
+  return state === "valid";
+}
+
+// Checks every field in a form (used on Submit); returns true if they're all good
+function checkFormFields(form) {
+  const fields = [...form.querySelectorAll("input, select")].filter((field) => fieldChecks[field.id]);
+  const results = fields.map((field) => showFieldStatus(field, true));
+  const firstProblem = fields.find((field, i) => !results[i]);
+
+  if (firstProblem) {
+    firstProblem.focus();
+  }
+  return !firstProblem;
+}
+
+function initLiveFieldChecks() {
+  if (!document.querySelector("#checkoutForms")) return; // only the checkout page
+
+  Object.keys(fieldChecks).forEach((id) => {
+    const field = document.getElementById(id);
+    if (!field) return;
+
+    field.addEventListener("input", () => {
+      field.dataset.touched = "true";
+      showFieldStatus(field, false);
+    });
+    field.addEventListener("change", () => {
+      field.dataset.touched = "true";
+      showFieldStatus(field, field.tagName === "SELECT");
+    });
+    field.addEventListener("blur", () => {
+      if (field.dataset.touched) showFieldStatus(field, true);
+    });
+  });
+
+  // Changing the country code can make the same number too long or fine
+  const country = document.querySelector("#userPhoneCountry");
+  const phone = document.querySelector("#userPhoneNumber");
+  country.addEventListener("change", () => {
+    if (phone.dataset.touched) showFieldStatus(phone, true);
+  });
+}
+
+
+// ============================================================================
 // INITIALIZATION RUNNER
 // - Wires all functions upon DOM ready across all pages
 // ============================================================================
@@ -888,4 +1160,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initCheckoutEvent();
   initTicketPricesDisplay();
   initOrderSummary();
+  initLiveFieldChecks();
 });
