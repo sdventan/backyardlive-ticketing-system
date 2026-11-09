@@ -5,7 +5,7 @@
 //   const API_BASE_URL = "https://abc123xyz.execute-api.us-east-1.amazonaws.com";
 // ============================================================================
 
-const API_BASE_URL = "PASTE_YOUR_INVOKE_URL_HERE";
+const API_BASE_URL = "https://8kyn76l63c.execute-api.us-east-1.amazonaws.com";
 
 // True once a real URL has been pasted above
 function apiIsConnected() {
