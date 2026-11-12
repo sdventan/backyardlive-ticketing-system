@@ -975,42 +975,71 @@ main p.form-message {
   color: #7ED99A;
 }
 
-main p.confirmation-number {
-  margin: 0.25rem 0 1rem;
+/* The confirmation number is a button: one click copies it */
+.confirmation-number {
+  display: block;
+  width: 100%;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.75rem 1rem;
   font-family: "Courier Prime", monospace;
   font-size: 1.1rem;
   font-weight: 700;
   word-break: break-all;
-  user-select: all; /* one click selects the whole number to copy */
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  cursor: copy;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-/* The lookup form sits inside the panel, so it drops its own card */
-.confirmation-panel form {
-  margin: 1.75rem 0;
-  padding: 0;
-  background: none;
-  border: none;
-  text-align: left;
+.confirmation-number:hover,
+.confirmation-number:focus-visible {
+  border-color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
 }
 
-.status-result {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.5rem 1.25rem;
-  margin: 1.75rem 0 0;
-}
-
-.status-result[hidden] {
-  display: none;
-}
-
-.status-result dt {
-  font-weight: 700;
+main p.copy-message {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.7);
 }
 
-.status-result dd {
-  margin: 0;
+main p.confirmation-help {
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+}
+
+.confirmation-help a {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* More Events! and Check Artists! side by side */
+.confirmation-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.confirmation-buttons .button {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem;
+}
+
+/* Phones: smaller labels so each button stays on one line */
+@media (max-width: 600px) {
+  .confirmation-buttons {
+    gap: 0.6rem;
+  }
+
+  .confirmation-buttons .button {
+    padding: 0.85rem 0.25rem;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
 }
 
 button[type="submit"]:disabled {
