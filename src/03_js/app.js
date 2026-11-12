@@ -942,16 +942,12 @@ if (paymentForm) {
 
 
 // ============================================================================
-// Order Confirmation & View Status (GET from the API)
+// Order Confirmation
 // ============================================================================
 
 const confirmationPanel = document.querySelector("#confirmationPanel");
-const statusLookupForm = document.querySelector("#statusLookupForm");
-const statusTransactionId = document.querySelector("#statusTransactionId");
-const statusMessage = document.querySelector("#statusMessage");
-const statusResult = document.querySelector("#statusResult");
-
-const TICKET_TYPE_NAMES = { general: "General Admission", premium: "Premium", vip: "VIP" };
+const confirmationNumber = document.querySelector("#confirmationNumber");
+const copyMessage = document.querySelector("#copyMessage");
 
 function formatPeso(amount) {
   return `₱${Number(amount).toLocaleString("en-PH")}`;
@@ -961,66 +957,32 @@ function formatPeso(amount) {
 function showConfirmation(transactionId, eventName, total) {
   if (!confirmationPanel) return;
 
-  document.querySelector("#confirmationNumber").textContent = transactionId;
+  confirmationNumber.textContent = transactionId;
   document.querySelector("#confirmationDetails").textContent = `${eventName}, total paid ${formatPeso(total)}.`;
+  copyMessage.textContent = "Click the number to copy it.";
 
   paymentForm.hidden = true;
   confirmationPanel.hidden = false;
 
-  // Ready to check the status with one click
-  statusTransactionId.value = transactionId;
-  statusResult.hidden = true;
-  clearFormMessage(statusMessage);
-
   confirmationPanel.scrollIntoView({ block: "start" });
 }
 
-async function handleStatusLookup(event) {
-  event.preventDefault();
-
-  const transactionId = statusTransactionId.value.trim();
-  statusResult.hidden = true;
-
-  if (!transactionId) {
-    showFormMessage(statusMessage, "Please enter your confirmation number.", false);
-    return;
-  }
-
-  if (!apiIsConnected()) {
-    showFormMessage(statusMessage, "The order system isn't connected yet. Paste the API Invoke URL at the top of app.js.", false);
-    return;
-  }
-
-  showFormMessage(statusMessage, "Looking up your order...", true);
-
-  let result;
+// Clicking the confirmation number copies it
+async function copyConfirmationNumber() {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/orders/${encodeURIComponent(transactionId)}`);
-    result = await response.json();
+    await navigator.clipboard.writeText(confirmationNumber.textContent);
+    copyMessage.textContent = "✓ Copied!";
   } catch (error) {
-    showFormMessage(statusMessage, "We couldn't reach the order system. Please check your connection and try again.", false);
-    return;
+    // Some browsers block the clipboard: select the number and try the older copy command,
+    // otherwise leave it selected so it can be copied by hand
+    window.getSelection().selectAllChildren(confirmationNumber);
+    const copied = document.execCommand && document.execCommand("copy");
+    copyMessage.textContent = copied ? "✓ Copied!" : "Press Ctrl+C (or ⌘+C) to copy.";
   }
-
-  // 404 and other errors show the server's message; nothing is made up
-  if (!result.success || !result.transaction) {
-    showFormMessage(statusMessage, result.message || "We couldn't find that order.", false);
-    return;
-  }
-
-  const order = result.transaction;
-  document.querySelector("#statusValue").textContent = order.status;
-  document.querySelector("#statusEvent").textContent = order.eventName;
-  document.querySelector("#statusTickets").textContent = `${order.quantity} × ${TICKET_TYPE_NAMES[order.ticketType] || order.ticketType}`;
-  document.querySelector("#statusTotal").textContent = formatPeso(order.total);
-  document.querySelector("#statusSubmitted").textContent = new Date(order.submittedAt).toLocaleString();
-
-  clearFormMessage(statusMessage);
-  statusResult.hidden = false;
 }
 
-if (statusLookupForm) {
-  statusLookupForm.addEventListener("submit", handleStatusLookup);
+if (confirmationNumber) {
+  confirmationNumber.addEventListener("click", copyConfirmationNumber);
 }
 
 // Expiry date types like on the card: digits only, with the "/" added automatically (0730 -> 07/30)

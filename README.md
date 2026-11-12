@@ -6,7 +6,7 @@
 
 Currently, the concert venue "The Backyard Live" only accepts walk-in tickets for customers. Now that the venue is gaining more traction, people are requesting to reserve slots online ahead of time. Right now, the only way to guarantee entry to the show is to physically show up and buy a ticket at the door, on a first-come, first-served basis, with no way to know if the show is sold out or not.
 
-This project designs and builds a web-based ticketing system that lets customers browse upcoming events, check ticket availability, buy tickets online, and get a confirmation number they can use to check their order later.
+This project designs and builds a web-based ticketing system that lets customers browse upcoming events, check ticket availability, buy tickets online, and get a confirmation number to keep for their order.
 
 ## II. Project Purpose
 
@@ -15,21 +15,21 @@ The goal of this system is to replace the venue's manual walk-in ticketing proce
 - Displays upcoming events, their lineups, and ticket prices
 - Lets customers check out online in three steps: user info, ticket type, and payment
 - Checks every order against the venue's business rules on the server before accepting it
-- Saves each confirmed order and gives the customer a confirmation number to look it up later
+- Saves each confirmed order and gives the customer a confirmation number for support
 
 ## III. How It Works
 
 ```
 Browser (AWS Amplify)  →  Amazon API Gateway (HTTP API)  →  AWS Lambda  →  Amazon DynamoDB
 index / events /          POST /api/orders                  lambda/index.js   MIS3371-TicketOrders
-artists / primary.html    GET  /api/orders/{transactionId}  + backend.js      (one item per order)
+artists / primary.html                                     + backend.js      (one item per order)
 ```
 
 1. The customer picks a show on **Upcoming Events** or an artist's page, which opens the checkout (`primary.html?eventId=evt-christmas`).
 2. Each field is checked as the customer types: green when valid, amber while incomplete, red when invalid.
 3. On **Submit Payment**, `app.js` sends the order (event, ticket type, quantity, name, email, phone) to `POST /api/orders`. **Card details are checked in the browser only and are never sent or saved.**
 4. Lambda checks the customer details and runs the business rules in `backend/backend.js`. If the order passes, it saves it to DynamoDB and returns a confirmation number such as `ORD-0a8d30ef-…`.
-5. The page shows **Order Confirmed!** with that number. **View Status** looks the order up with `GET /api/orders/{transactionId}`.
+5. The page shows **Order Confirmed!** with that number (click it to copy) and asks the customer to save it. For help, customers email **backyardlive@gmail.com** with their confirmation number. The **More Events!** and **Check Artists!** buttons take them back to browsing.
 
 ### Business Rules
 
@@ -100,7 +100,7 @@ Use test cards only, for example **4242 4242 4242 4242** or **5555 5555 5555 444
 ├── index.html              # Homepage: logo, image marquee, description, links to events and artists
 ├── events.html             # Upcoming events grid; each card opens checkout for that show
 ├── artists.html            # Performing artists grid; each show date links to checkout
-├── primary.html            # Three-step checkout, order confirmation, and View Status
+├── primary.html            # Three-step checkout and order confirmation
 ├── backend/
 │   ├── backend.js          # Business rules (used by the Lambda function)
 │   └── test-backend.js     # 13 backend tests: valid, invalid, and boundary cases
@@ -133,7 +133,7 @@ Use test cards only, for example **4242 4242 4242 4242** or **5555 5555 5555 444
 | [index.html](index.html) | Homepage | Backyard Live logo, a looping marquee of event posters, a short description, and buttons to Upcoming Events and Performing Artists. |
 | [events.html](events.html) | Upcoming events | Banner (clickable back to the homepage) and a grid of the 5 events with poster, date, and lineup. Each card opens checkout for that show and glows in the event's accent color on hover. |
 | [artists.html](artists.html) | Performing artists | Banner and a grid of the 4 main artists with photos. Each artist lists the shows they play, and each show links straight to checkout. |
-| [primary.html](primary.html) | Checkout | Three steps shown one at a time: **User Info** (name, email, phone with a country code picker), **Ticket Type** (quantity, type with prices, live total, and the seat map), and **Payment** (card, MM/YY expiry, CVV, billing address, and an optional separate mailing address). The chosen event's poster and details stay beside the forms. After payment it shows **Order Confirmed!** with the confirmation number and a **View Status** lookup. Past, sold-out, or missing events show a message instead of the forms. |
+| [primary.html](primary.html) | Checkout | Three steps shown one at a time: **User Info** (name, email, phone with a country code picker), **Ticket Type** (quantity, type with prices, live total, and the seat map), and **Payment** (card, MM/YY expiry, CVV, billing address, and an optional separate mailing address). The chosen event's poster and details stay beside the forms. After payment it shows **Order Confirmed!** with a click-to-copy confirmation number, the support email, and **More Events!** / **Check Artists!** buttons. Past, sold-out, or missing events show a message instead of the forms. |
 | [sep14_session1_practice.html](src/01_html/sep14_session1_practice.html) | Semantic HTML basics | Built the page skeleton with `header`, `main`, `section`, and `footer`. Added the page title and a written description of the ticket purchase process. No forms or styling yet. |
 | [sep16_session2_practice.html](src/01_html/sep16_session2_practice.html) | Forms and native constraints | Added the four ticket purchase forms: Choose Event, User Info, Choosing Ticket Type, and Payment Processing. Each form uses a `fieldset`, `legend`, labels tied to inputs, dropdowns, `required` fields, and its own submit button. Still unstyled. |
 | [sep21_session1_practice.html](src/01_html/sep21_session1_practice.html) | Styling and data dictionary alignment | Linked the external `styles.css` and Google Fonts. Added the logo header, the looping event image banner, and a visually hidden `h1` for screen readers. Renamed form fields to match the data dictionary and corrected input types. |
@@ -144,14 +144,14 @@ Use test cards only, for example **4242 4242 4242 4242** or **5555 5555 5555 444
 | [styles.css](src/02_css/styles.css) | Shared stylesheet | Dark textured background with a black-and-white theme and blood-red accents. Bebas Neue headings and Courier Prime text. Two-column checkout with a sticky event card, field states (green, amber, red), custom dropdown arrows, the confirmation panel, and a one-column layout for tablets and phones. |
 | [backend.js](backend/backend.js) | Business rules | Three rules: no tickets for past or sold-out events; 1–10 tickets per order and no more than what is left; 20% higher prices for events with 3 or more main artists. `processTicketOrder` runs them in order and stops at the first one that fails. Now runs inside the Lambda function. |
 | [test-backend.js](backend/test-backend.js) | Backend tests | 13 tests: 2 valid, 6 invalid, and 5 boundary cases. Run with `node backend/test-backend.js`. |
-| [index.js](lambda/index.js) | AWS Lambda handler | `POST /api/orders`: checks the customer details, runs `backend.js` against the server's own copy of the events, and saves the order to DynamoDB with a unique `ORD-` confirmation number. `GET /api/orders/{transactionId}`: returns the saved order, or "No order was found with that confirmation number." |
+| [index.js](lambda/index.js) | AWS Lambda handler | `POST /api/orders`: checks the customer details, runs `backend.js` against the server's own copy of the events, and saves the order to DynamoDB with a unique `ORD-` confirmation number. It can also look up an order with `GET /api/orders/{transactionId}`, which the website does not use. |
 
 ## VII. Deployment (Week 11)
 
 | Service | Setup |
 |---|---|
 | **AWS Amplify** | Hosts the front end. Deployed manually from a zip with `index.html` at the top level next to the `src` folder. |
-| **Amazon API Gateway** | HTTP API with `POST /api/orders` and `GET /api/orders/{transactionId}`, `$default` stage with automatic deployment. CORS allows the Amplify site, `GET` and `POST`, and the `content-type` header. |
+| **Amazon API Gateway** | HTTP API with `POST /api/orders`, `$default` stage with automatic deployment. CORS allows the Amplify site, `POST`, and the `content-type` header. |
 | **AWS Lambda** | `MIS3371-BackyardLiveTicketSystem`, Node.js, handler `index.handler`, role `LabRole`. Files: `index.js` and `backend/backend.js`. Environment variable `TABLE_NAME = MIS3371-TicketOrders`. |
 | **Amazon DynamoDB** | Table `MIS3371-TicketOrders`, partition key `transactionId` (String). Each item stores the event, ticket type, quantity, price tier, unit price, total, customer name, email, phone, status, and time submitted. No card details. |
 

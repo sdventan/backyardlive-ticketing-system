@@ -369,50 +369,20 @@
         <h2>Order Confirmed!</h2>
 
         <p class="card-label">Your confirmation number</p>
-        <p id="confirmationNumber" class="confirmation-number"></p>
+        <button id="confirmationNumber" class="confirmation-number" type="button" title="Click to copy"></button>
+        <p id="copyMessage" class="copy-message" aria-live="polite"></p>
         <p id="confirmationDetails"></p>
-        <p>Save this number to check your order status anytime.</p>
 
-        <form id="statusLookupForm" method="get" novalidate>
+        <p class="confirmation-help">
+          Please save this confirmation number. If you have any issues with your order,
+          email us at <a href="mailto:backyardlive@gmail.com">backyardlive@gmail.com</a>
+          and include your confirmation number.
+        </p>
 
-          <fieldset>
-
-            <legend>View Order Status</legend>
-
-            <label for="statusTransactionId">Confirmation Number</label>
-
-            <input
-              id="statusTransactionId"
-              name="statusTransactionId"
-              type="text"
-              placeholder="ORD-..."
-              required
-            >
-
-            <p id="statusMessage" class="form-message" aria-live="polite"></p>
-
-            <dl id="statusResult" class="status-result" hidden>
-              <dt>Status</dt>
-              <dd id="statusValue"></dd>
-              <dt>Event</dt>
-              <dd id="statusEvent"></dd>
-              <dt>Tickets</dt>
-              <dd id="statusTickets"></dd>
-              <dt>Total</dt>
-              <dd id="statusTotal"></dd>
-              <dt>Ordered</dt>
-              <dd id="statusSubmitted"></dd>
-            </dl>
-
-            <button type="submit">
-              View Status
-            </button>
-
-          </fieldset>
-
-        </form>
-
-        <a class="button" href="events.html">Buy More Tickets</a>
+        <nav class="confirmation-buttons" aria-label="Keep browsing">
+          <a class="button" href="events.html">More Events!</a>
+          <a class="button" href="artists.html">Check Artists!</a>
+        </nav>
 
       </section>
 
