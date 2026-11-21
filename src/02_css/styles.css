@@ -1039,18 +1039,7 @@ main p.confirmation-help {
   margin-top: 1rem;
 }
 
-/* Find My Order page: the logo links home, then one card for the lookup */
-.lookup-header {
-  padding: 2rem 16px 1rem;
-}
-
-.lookup-logo {
-  display: block;
-  width: min(420px, 80%);
-  height: auto;
-  margin: 0 auto;
-}
-
+/* Find My Order page */
 main p.lookup-intro {
   margin: 0.5rem 0 1.5rem;
   color: rgba(255, 255, 255, 0.8);
@@ -1081,9 +1070,14 @@ main p.lookup-intro {
   word-break: break-word;
 }
 
+/* More room above and below so the page doesn't feel cramped */
+#orderLookupForm {
+  margin-top: 3.5rem;
+}
+
 .lookup-buttons {
   max-width: 640px;
-  margin: 0 auto 32px;
+  margin: 0 auto 5rem;
 }
 
 /* Phones: smaller labels so each button stays on one line */
