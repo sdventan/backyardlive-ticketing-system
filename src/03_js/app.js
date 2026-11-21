@@ -961,6 +961,10 @@ function showConfirmation(transactionId, eventName, total) {
   document.querySelector("#confirmationDetails").textContent = `${eventName}, total paid ${formatPeso(total)}.`;
   copyMessage.textContent = "Click the number to copy it.";
 
+  // Find My Order opens the lookup page with this number already filled in
+  const findOrderLink = document.querySelector("#findOrderLink");
+  if (findOrderLink) findOrderLink.href = `orders.html?id=${encodeURIComponent(transactionId)}`;
+
   paymentForm.hidden = true;
   confirmationPanel.hidden = false;
 
@@ -983,6 +987,91 @@ async function copyConfirmationNumber() {
 
 if (confirmationNumber) {
   confirmationNumber.addEventListener("click", copyConfirmationNumber);
+}
+
+
+// ============================================================================
+// Find My Order (GET /api/orders/{transactionId})
+// ============================================================================
+
+const TICKET_TYPE_NAMES = { general: "General Admission", premium: "Premium", vip: "VIP" };
+
+// Shape of every confirmation number: ORD- then the ID from the server (letters, digits, dashes)
+function checkConfirmationNumber(value) {
+  const text = value.trim().replace(/^ord-/i, "ORD-");
+  if (text === "") return { ok: false, text, message: "Please enter your confirmation number." };
+  if (!/^ORD-[A-Za-z0-9-]{6,}$/.test(text)) {
+    return { ok: false, text, message: "Confirmation numbers start with ORD-, like ORD-0a8d30ef-c4aa-…" };
+  }
+  return { ok: true, text, message: "" };
+}
+
+async function handleOrderLookup(event) {
+  if (event) event.preventDefault();
+
+  const input = document.querySelector("#lookupTransactionId");
+  const message = document.querySelector("#lookupMessage");
+  const resultList = document.querySelector("#lookupResult");
+  resultList.hidden = true;
+
+  const check = checkConfirmationNumber(input.value);
+  input.value = check.text;
+  if (!check.ok) {
+    showFormMessage(message, check.message, false);
+    return;
+  }
+
+  if (!apiIsConnected()) {
+    showFormMessage(message, "The order system isn't connected yet. Paste the API Invoke URL at the top of app.js.", false);
+    return;
+  }
+
+  showFormMessage(message, "Looking up your order...", true);
+
+  let result;
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/orders/${encodeURIComponent(check.text)}`);
+    result = await response.json();
+  } catch (error) {
+    showFormMessage(message, "We couldn't reach the order system. Please check your connection and try again.", false);
+    return;
+  }
+
+  // Not found and other errors show the server's own message; nothing is made up
+  if (!result.success || !result.transaction) {
+    showFormMessage(message, result.message || "We couldn't find that order.", false);
+    return;
+  }
+
+  const order = result.transaction;
+  const fill = (id, text) => { document.querySelector(id).textContent = text; };
+  fill("#lookupId", order.transactionId);
+  fill("#lookupStatus", order.status);
+  fill("#lookupEvent", order.eventName);
+  fill("#lookupEventDate", new Date(order.eventDate).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }));
+  fill("#lookupTickets", `${order.quantity} × ${TICKET_TYPE_NAMES[order.ticketType] || order.ticketType}`);
+  fill("#lookupUnitPrice", `${formatPeso(order.unitPrice)}${order.priceTier === "headliner" ? " (headliner +20%)" : ""}`);
+  fill("#lookupTotal", formatPeso(order.total));
+  fill("#lookupName", order.customerName);
+  fill("#lookupEmail", order.customerEmail);
+  fill("#lookupSubmitted", new Date(order.submittedAt).toLocaleString("en-US"));
+
+  showFormMessage(message, "✓ Order found.", true);
+  resultList.hidden = false;
+}
+
+function initOrderLookup() {
+  const form = document.querySelector("#orderLookupForm");
+  if (!form) return;
+
+  form.addEventListener("submit", handleOrderLookup);
+
+  // Coming from the confirmation page: fill in the number and look it up right away
+  const id = new URLSearchParams(window.location.search).get("id");
+  if (id) {
+    document.querySelector("#lookupTransactionId").value = id;
+    handleOrderLookup();
+  }
 }
 
 // Expiry date types like on the card: digits only, with the "/" added automatically (0730 -> 07/30)
@@ -1263,4 +1352,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initTicketPricesDisplay();
   initOrderSummary();
   initLiveFieldChecks();
+  initOrderLookup();
 });

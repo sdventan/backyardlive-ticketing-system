@@ -1028,6 +1028,64 @@ main p.confirmation-help {
   padding: 1rem;
 }
 
+/* Find My Order on the confirmation page: full width, above the two browse buttons */
+.find-order-button {
+  display: block;
+  min-width: 0;
+  margin-top: 2rem;
+}
+
+.find-order-button + .confirmation-buttons {
+  margin-top: 1rem;
+}
+
+/* Find My Order page: the logo links home, then one card for the lookup */
+.lookup-header {
+  padding: 2rem 16px 1rem;
+}
+
+.lookup-logo {
+  display: block;
+  width: min(420px, 80%);
+  height: auto;
+  margin: 0 auto;
+}
+
+main p.lookup-intro {
+  margin: 0.5rem 0 1.5rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.lookup-result {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.25rem;
+  margin: 1.75rem 0 0;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+}
+
+.lookup-result[hidden] {
+  display: none;
+}
+
+.lookup-result dt {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lookup-result dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.lookup-buttons {
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+
 /* Phones: smaller labels so each button stays on one line */
 @media (max-width: 600px) {
   .confirmation-buttons {

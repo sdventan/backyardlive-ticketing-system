@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/02_css/styles.css">
+  <script src="src/03_js/app.js" defer></script>
+
+  <title>Find My Order | Backyard Live</title>
+</head>
+
+<body>
+
+<header class="site-header lookup-header">
+  <a href="index.html" aria-label="Backyard Live home">
+    <img src="src/04_images/backyard_live_logo.png" alt="Backyard Live" class="lookup-logo">
+  </a>
+</header>
+
+<main>
+
+  <h1 class="visually-hidden">Find My Order</h1>
+
+  <!-- =====================================================
+       ORDER LOOKUP (GET /api/orders/{transactionId})
+       ===================================================== -->
+
+  <form id="orderLookupForm" method="get" novalidate>
+
+    <fieldset>
+
+      <legend>Find My Order</legend>
+
+      <p class="lookup-intro">Enter the confirmation number you got after paying to see your saved order.</p>
+
+      <label for="lookupTransactionId">Confirmation Number</label>
+
+      <input
+        id="lookupTransactionId"
+        name="lookupTransactionId"
+        type="text"
+        placeholder="ORD-..."
+        autocomplete="off"
+        spellcheck="false"
+        required
+      >
+
+      <p id="lookupMessage" class="form-message" aria-live="polite"></p>
+
+      <dl id="lookupResult" class="lookup-result" hidden>
+        <dt>Confirmation #</dt>
+        <dd id="lookupId"></dd>
+        <dt>Status</dt>
+        <dd id="lookupStatus"></dd>
+        <dt>Event</dt>
+        <dd id="lookupEvent"></dd>
+        <dt>Event Date</dt>
+        <dd id="lookupEventDate"></dd>
+        <dt>Tickets</dt>
+        <dd id="lookupTickets"></dd>
+        <dt>Price Each</dt>
+        <dd id="lookupUnitPrice"></dd>
+        <dt>Total</dt>
+        <dd id="lookupTotal"></dd>
+        <dt>Name</dt>
+        <dd id="lookupName"></dd>
+        <dt>Email</dt>
+        <dd id="lookupEmail"></dd>
+        <dt>Ordered</dt>
+        <dd id="lookupSubmitted"></dd>
+      </dl>
+
+      <button type="submit">
+        Find My Order
+      </button>
+
+    </fieldset>
+
+  </form>
+
+  <nav class="confirmation-buttons lookup-buttons" aria-label="Keep browsing">
+    <a class="button" href="events.html">More Events!</a>
+    <a class="button" href="artists.html">Check Artists!</a>
+  </nav>
+
+</main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Backyard Live. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>
