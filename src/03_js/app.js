@@ -2,14 +2,20 @@
 // API Gateway Invoke URL
 // Paste the Invoke URL from API Gateway > your HTTP API > Stages > $default.
 // Keep the quotes and leave off the "/" at the end, for example:
-//   const API_BASE_URL = "https://abc123xyz.execute-api.us-east-1.amazonaws.com";
+//   const CLOUD_API_URL = "https://abc123xyz.execute-api.us-east-1.amazonaws.com";
 // ============================================================================
 
-const API_BASE_URL = "https://8kyn76l63c.execute-api.us-east-1.amazonaws.com";
+const CLOUD_API_URL = "https://8kyn76l63c.execute-api.us-east-1.amazonaws.com";
 
-// True once a real URL has been pasted above
+// Which backend the website talks to:
+//   - opened from the local Express server (npm start, http://localhost:3371): that server's API
+//   - opened anywhere else (the Amplify site): the AWS API above
+const IS_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_BASE_URL = IS_LOCAL ? window.location.origin : CLOUD_API_URL;
+
+// True once a real URL is set above (or the page comes from the local server)
 function apiIsConnected() {
-  return API_BASE_URL.startsWith("https://");
+  return /^https?:\/\//.test(API_BASE_URL);
 }
 
 

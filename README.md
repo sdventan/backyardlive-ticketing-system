@@ -57,6 +57,20 @@ The browser and the server both enforce these rules, so an order that skips the 
 
 Use test cards only, for example **4242 4242 4242 4242** or **5555 5555 5555 4444**, with any future expiry (such as `12/30`) and any 3-digit CVV (such as `123`). Card numbers must pass the Luhn checksum, so made-up numbers are rejected.
 
+### Running It Locally (Week 9)
+
+The project also runs entirely on your own computer with a local **Express** server. There's no AWS and no database: orders are kept in memory until the server stops. The server serves the website and the JSON API, and reuses the Week 8 rules in `backend/backend.js`.
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+Then open **http://localhost:3371** (the port matches the course number). Opened from `localhost`, the website automatically uses the local API. The live Amplify site keeps using AWS. Run every test with `npm test`. Full details, API tests, and network evidence are in [Week 9 Local API](docs/week9-local-api-testing.md).
+
 ## IV. Project Documents
 
 ### Project Foundation
@@ -92,12 +106,14 @@ Use test cards only, for example **4242 4242 4242 4242** or **5555 5555 5555 444
 | Document | Description |
 |---|---|
 | [Week 8 Backend Testing](docs/week8-backend-testing.md) | How to run the backend tests, the business rules they check, and expected vs. actual results for all 13 test cases. |
+| [Week 9 Local API](docs/week9-local-api-testing.md) | How to run the local Express API, the endpoints, 11 expected-vs-actual API tests, and network evidence of the browser calling the local server. |
 | [Team Contribution Tracker](<MIS 3371 Team Contribution Tracker (Group 9).xlsx>) | Each member's contributions to the project. |
 
 ## V. Repository Structure
 
 ```
 ├── README.md
+├── package.json            # npm start (local Express server) and npm test
 ├── MIS 3371 Team Contribution Tracker (Group 9).xlsx
 ├── index.html              # Homepage: logo, image marquee, description, links to events, artists, and Find My Order
 ├── events.html             # Upcoming events grid; each card opens checkout for that show
@@ -105,15 +121,19 @@ Use test cards only, for example **4242 4242 4242 4242** or **5555 5555 5555 444
 ├── primary.html            # Three-step checkout and order confirmation
 ├── orders.html             # Find My Order: look up a saved order by confirmation number
 ├── backend/
-│   ├── backend.js          # Business rules (used by the Lambda function)
+│   ├── backend.js          # Business rules (used by the local Express server and the Lambda)
 │   └── test-backend.js     # 13 backend tests: valid, invalid, and boundary cases
+├── server/
+│   ├── server.js           # Week 9 local Express server: website + JSON API on http://localhost:3371
+│   └── test-server.js      # 11 expected-vs-actual API tests
 ├── lambda/
 │   └── index.js            # AWS Lambda handler: validates, saves, and looks up orders
 ├── docs/
 │   ├── 01-project-foundation/
 │   ├── 02-project-requirements/
 │   ├── 03-system-design/
-│   └── week8-backend-testing.md
+│   ├── week8-backend-testing.md
+│   └── week9-local-api-testing.md
 └── src/
     ├── 01_html/            # Dated snapshots of primary.html, one per class session / milestone
     ├── 02_css/
@@ -144,10 +164,12 @@ Use test cards only, for example **4242 4242 4242 4242** or **5555 5555 5555 444
 | [sep27_milestone1.2.html](src/01_html/sep27_milestone1.2.html) | Milestone 1.2 submission | Final static client-side interface: complete HTML structure plus external CSS, with responsive behavior and fluid font sizing. JavaScript is not part of this milestone. |
 | [oct5_session1_practice.html](src/01_html/oct5_session1_practice.html) | JavaScript validation | Linked `app.js`. Added mailing address fields, split billing address into street, city, state, and ZIP, added a "billing same as mailing" checkbox, and an on-page message under the ticket form. |
 | [oct18_milestone2.html](src/01_html/oct18_milestone2.html) | Milestone 2 submission | Client-side system with JavaScript checks on the user info, ticket, and payment forms. Each form shows its result in a message under the fields. |
-| [app.js](src/03_js/app.js) | Front-end logic | Holds the 5 events, builds the event and artist cards, and reads the chosen event from the checkout link. Runs the checkout steps, live prices and totals (20% higher for headliner shows), and ticket limits. Checks every field as the customer types, including a Luhn check for card numbers and an automatic slash in the expiry date. Sends the order to the API and shows the confirmation number. The API Gateway Invoke URL is set at the top of the file (`API_BASE_URL`). |
+| [app.js](src/03_js/app.js) | Front-end logic | Holds the 5 events, builds the event and artist cards, and reads the chosen event from the checkout link. Runs the checkout steps, live prices and totals (20% higher for headliner shows), and ticket limits. Checks every field as the customer types, including a Luhn check for card numbers and an automatic slash in the expiry date. Sends the order to the API and shows the confirmation number. The API Gateway Invoke URL is set at the top of the file (`CLOUD_API_URL`). When the page is opened from `localhost`, it uses the local Express API instead. |
 | [styles.css](src/02_css/styles.css) | Shared stylesheet | Dark textured background with a black-and-white theme and blood-red accents. Bebas Neue headings and Courier Prime text. Two-column checkout with a sticky event card, field states (green, amber, red), custom dropdown arrows, the confirmation panel, and a one-column layout for tablets and phones. |
-| [backend.js](backend/backend.js) | Business rules | Three rules: no tickets for past or sold-out events; 1–10 tickets per order and no more than what is left; 20% higher prices for events with 3 or more main artists. `processTicketOrder` runs them in order and stops at the first one that fails. Now runs inside the Lambda function. |
+| [backend.js](backend/backend.js) | Business rules | Three rules: no tickets for past or sold-out events; 1–10 tickets per order and no more than what is left; 20% higher prices for events with 3 or more main artists. `processTicketOrder` runs them in order and stops at the first one that fails. Reused unchanged by the local Express server and the Lambda function. |
 | [test-backend.js](backend/test-backend.js) | Backend tests | 13 tests: 2 valid, 6 invalid, and 5 boundary cases. Run with `node backend/test-backend.js`. |
+| [server.js](server/server.js) | Week 9 local Express API | Serves the website and a JSON API on `http://localhost:3371`: `POST /api/orders` checks the customer and calls `processTicketOrder` from `backend.js`, then keeps the order in memory with an `ORD-` confirmation number. `GET /api/orders/:transactionId` returns it. Every error is answered in JSON, and each API call is printed in the terminal. |
+| [test-server.js](server/test-server.js) | Week 9 API tests | 11 tests over real HTTP: 2 valid, 4 invalid, 3 boundary, and 2 retrieval. Run with `npm run test:api`. |
 | [index.js](lambda/index.js) | AWS Lambda handler | `POST /api/orders`: checks the customer details, runs `backend.js` against the server's own copy of the events, and saves the order to DynamoDB with a unique `ORD-` confirmation number. `GET /api/orders/{transactionId}`: returns the saved order, or "No order was found with that confirmation number." |
 
 ## VII. Deployment (Week 11)
